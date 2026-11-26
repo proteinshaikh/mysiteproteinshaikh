@@ -79,8 +79,20 @@ const BlogIcon = () => (
         <path d="M6.18 15.64a2.18 2.18 0 012.18 2.18C8.36 19.01 7.38 20 6.18 20C4.98 20 4 19.01 4 17.82a2.18 2.18 0 012.18-2.18M4 4.44A15.56 15.56 0 0119.56 20h-2.83A12.73 12.73 0 004 7.27V4.44m0 5.66a9.9 9.9 0 019.9 9.9h-2.83A7.07 7.07 0 004 12.93V10.1z"/>
     </svg>
 );
+const YouTubeIcon = () => (
+    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M23.5 6.2a3.02 3.02 0 00-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 00.5 6.2 31.2 31.2 0 000 12a31.2 31.2 0 00.5 5.8 3.02 3.02 0 002.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 002.12-2.14A31.2 31.2 0 0024 12a31.2 31.2 0 00-.5-5.8zM9.6 15.55v-7.1L15.86 12 9.6 15.55z" />
+    </svg>
+);
+const TikTokIcon = () => (
+    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19.59 6.69A4.8 4.8 0 0116.6 3h-3.11v12.67a2.89 2.89 0 01-5.24 1.68 2.89 2.89 0 012.31-4.64c.34 0 .67.06.98.17V9.72a6.05 6.05 0 00-1-.08 6.04 6.04 0 00-4.3 10.3 6.04 6.04 0 0010.3-4.27V9.24a7.9 7.9 0 004.63 1.49V7.62a4.86 4.86 0 01-1.58-.93z" />
+    </svg>
+);
 
 const SOCIALS = [
+    { href: 'https://www.youtube.com/@proteinshaikhs', label: 'YouTube', icon: <YouTubeIcon />, color: 'hover:text-[#ff0000]' },
+    { href: 'https://www.tiktok.com/@proteinshaikhs', label: 'TikTok', icon: <TikTokIcon />, color: 'hover:text-[#111111]' },
     { href: 'https://linkedin.com/in/proteinshaikh', label: 'LinkedIn',  icon: <LinkedinIcon />, color: 'hover:text-[#0A66C2]' },
     { href: 'https://medium.com/@proteinshaikh',     label: 'Medium',    icon: <MediumIcon />,   color: 'hover:text-gray-900' },
     { href: 'https://proteinshaikh.blogspot.com/',   label: 'Blog',      icon: <BlogIcon />,     color: 'hover:text-[#FF5722]' },
@@ -118,6 +130,10 @@ export default function Home(): JSX.Element {
                                 <motion.button whileHover={{ y: -2 }} whileTap={{ scale: .98 }} onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })} className="t-btn rounded-full px-6 py-3 text-sm font-bold shadow-lg shadow-red-900/15">Start a conversation <span aria-hidden="true">↗</span></motion.button>
                                 <Link to="/resume" className="rounded-full border border-[#173b69] px-6 py-3 text-sm font-bold text-[#173b69] hover:bg-[#173b69] hover:text-white transition-colors">View résumé</Link>
                             </div>
+                            <a href="https://www.youtube.com/@proteinshaikhs" target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex max-w-full items-center gap-3 border-l-4 border-[#ff0000] bg-white/80 py-2 pl-3 pr-4 text-left shadow-sm transition-transform hover:-translate-y-0.5">
+                                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-red-50 text-[#ff0000]"><YouTubeIcon /></span>
+                                <span><span className="block text-[10px] font-bold tracking-[.16em] uppercase text-slate-500">Also on YouTube</span><span className="block text-sm font-bold text-[#0b2342]">@proteinshaikhs <span aria-hidden="true">↗</span></span></span>
+                            </a>
                             <div className="mt-8 flex items-center gap-1">
                                 {SOCIALS.map(({ href, label, icon, color }) => <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className={`p-2 text-slate-500 transition-colors ${color}`}>{icon}</a>)}
                             </div>
