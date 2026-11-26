@@ -105,132 +105,63 @@ export default function Home(): JSX.Element {
     return (
         <>
             <Helmet><title>Zeeshan Shaikh — Developer · Lifter · Investor</title></Helmet>
-
-            {/* ── HERO ── */}
-            <section className="w-full t-hero-grad">
-                <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-12 pt-12 pb-10">
-
-                    {/* Top row: text left, photo right */}
-                    <div className="flex flex-col-reverse sm:flex-row items-center sm:items-center gap-6 sm:gap-14">
-
-                        {/* Text */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.15, ease: 'easeOut' }}
-                            className="flex-1 text-center sm:text-left w-full"
-                        >
-                            <p className="t-text-500 text-xs font-semibold tracking-widest uppercase mb-3">Based in Dubai, UAE 🇦🇪</p>
-                            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-[1.1] tracking-tight">
-                                Zeeshan<br />Shaikh
-                            </h1>
-                            <p className="text-lg text-gray-400 mt-3 min-h-[1.75rem]"><Typewriter /></p>
-
-                            <p className="mt-4 text-gray-500 text-[15px] leading-relaxed max-w-lg mx-auto sm:mx-0">
-                                I recognize patterns and connect the dots.
-                            </p>
-
-                            {/* Social icons row */}
-                            <motion.div
-                                initial={{ opacity: 0 }}
-                                animate={{ opacity: 1 }}
-                                transition={{ delay: 0.4 }}
-                                className="mt-6 flex items-center gap-1 justify-center sm:justify-start flex-wrap"
-                            >
-                                {SOCIALS.map(({ href, label, icon, color }) => (
-                                    <motion.a
-                                        key={href}
-                                        href={href}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label={label}
-                                        whileHover={{ y: -3, scale: 1.15 }}
-                                        whileTap={{ scale: 0.92 }}
-                                        className={`p-2.5 rounded-xl text-gray-400 transition-colors ${color}`}
-                                    >
-                                        {icon}
-                                    </motion.a>
-                                ))}
-
-                                <div className="w-px h-5 bg-gray-200 mx-1" />
-
-                                <motion.button
-                                    whileHover={{ scale: 1.04 }}
-                                    whileTap={{ scale: 0.97 }}
-                                    onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                                    className="inline-flex items-center gap-1.5 px-4 py-2 t-btn rounded-xl text-sm font-semibold cursor-pointer"
-                                >
-                                    ✉️ Say hello
-                                </motion.button>
-                            </motion.div>
-                        </motion.div>
-
-                        {/* Photo */}
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.7, ease: 'easeOut' }}
-                            className="shrink-0 pointer-events-none select-none"
-                        >
-                            <div className="w-28 h-28 sm:w-40 sm:h-40 lg:w-52 lg:h-52 rounded-full overflow-hidden border-4 border-white shadow-xl">
-                                <img
-                                    src={`${process.env.PUBLIC_URL}/fit.jpeg`}
-                                    alt="Zeeshan Shaikh"
-                                    className="w-full h-full object-cover"
-                                />
+            <section className="t-hero-grad overflow-hidden">
+                <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 pt-10 sm:pt-16 pb-12 sm:pb-16">
+                    <div className="flag-rule w-24 h-1 mb-7" />
+                    <div className="grid lg:grid-cols-[1.2fr_.8fr] gap-8 lg:gap-16 items-end">
+                        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65 }}>
+                            <p className="text-xs font-bold tracking-[.2em] uppercase text-[#b3192b] mb-4">Developer / thinker / lifelong student</p>
+                            <h1 className="display-face text-5xl sm:text-6xl lg:text-7xl leading-[.98] tracking-tight text-[#0b2342]">Building with<br /><em className="font-normal">intent.</em></h1>
+                            <p className="mt-6 max-w-xl text-lg text-slate-600 leading-relaxed">I’m Zeeshan — a software engineer who turns complex systems into useful, durable experiences. I care about the details, from code and cash flows to strength and habits.</p>
+                            <p className="mt-4 min-h-[1.75rem] text-base"><Typewriter /></p>
+                            <div className="mt-8 flex flex-wrap gap-3">
+                                <motion.button whileHover={{ y: -2 }} whileTap={{ scale: .98 }} onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })} className="t-btn rounded-full px-6 py-3 text-sm font-bold shadow-lg shadow-red-900/15">Start a conversation <span aria-hidden="true">↗</span></motion.button>
+                                <Link to="/resume" className="rounded-full border border-[#173b69] px-6 py-3 text-sm font-bold text-[#173b69] hover:bg-[#173b69] hover:text-white transition-colors">View résumé</Link>
+                            </div>
+                            <div className="mt-8 flex items-center gap-1">
+                                {SOCIALS.map(({ href, label, icon, color }) => <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className={`p-2 text-slate-500 transition-colors ${color}`}>{icon}</a>)}
                             </div>
                         </motion.div>
-
+                        <motion.div initial={{ opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .7, delay: .1 }} className="relative max-w-sm mx-auto lg:mx-0 lg:ml-auto w-full">
+                            <div className="absolute -inset-3 border border-[#b3192b]/30 translate-x-3 translate-y-3" />
+                            <div className="relative aspect-[4/5] overflow-hidden bg-[#0b2342]">
+                                <img src={`${process.env.PUBLIC_URL}/fit.jpeg`} alt="Zeeshan Shaikh" className="h-full w-full object-cover grayscale contrast-110 mix-blend-luminosity opacity-90" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#0b2342]/90 via-transparent to-transparent" />
+                                <p className="absolute bottom-5 left-5 text-white text-sm font-semibold tracking-wide">Dubai, UAE <span className="text-red-300">—</span> 2026</p>
+                            </div>
+                        </motion.div>
                     </div>
-
-                    {/* ── Stats strip ── */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 16 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.35, duration: 0.5 }}
-                        className="mt-8 grid grid-cols-3 gap-2 sm:gap-3"
-                    >
-                        {[
-                            { value: 10,  suffix: '+',  label: 'Years coding',  sub: 'Java · Spring · Cloud' },
-                            { value: 20,  suffix: 'kg', label: 'Weight lost',   sub: 'Deficit + lifting' },
-                            { value: 100, suffix: '%',  label: 'Buy & hold',    sub: 'Buffett-style' },
-                        ].map(({ value, suffix, label, sub }) => (
-                            <div key={label} className="rounded-2xl bg-white/70 backdrop-blur-sm border t-border-100 px-3 py-3 sm:px-4 sm:py-4 text-center shadow-sm">
-                                <p className="text-xl sm:text-2xl lg:text-3xl font-bold t-text-600">
-                                    <Counter to={value} suffix={suffix} />
-                                </p>
-                                <p className="text-[11px] sm:text-xs font-semibold text-gray-700 mt-0.5 leading-tight">{label}</p>
-                                <p className="text-[10px] text-gray-400 hidden sm:block mt-0.5">{sub}</p>
-                            </div>
-                        ))}
+                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .45 }} className="mt-12 grid grid-cols-3 border-y border-[#173b69]/15">
+                        {[{ value: 10, suffix: '+', label: 'years shipping software' }, { value: 20, suffix: 'kg', label: 'rebuilt through discipline' }, { value: 100, suffix: '%', label: 'long-term investor' }].map(({ value, suffix, label }) => <div key={label} className="py-5 sm:py-6 px-2 text-center border-r last:border-0 border-[#173b69]/15"><p className="text-2xl sm:text-4xl font-bold text-[#0b2342]"><Counter to={value} suffix={suffix} /></p><p className="mt-1 text-[10px] sm:text-xs uppercase tracking-wider text-slate-500">{label}</p></div>)}
                     </motion.div>
                 </div>
             </section>
 
-            {/* ── BENTO GRID ── */}
-            <section className="w-full bg-gray-50">
-                <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-12 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 auto-rows-auto">
+            <section className="paper-grid bg-[#f8f8f6]">
+                <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
+                    <div className="flex items-end justify-between gap-5 mb-7"><div><p className="text-xs font-bold tracking-[.18em] uppercase text-[#b3192b]">The workbench</p><h2 className="display-face text-3xl sm:text-4xl text-[#0b2342] mt-2">What I’m focused on.</h2></div><span className="hidden sm:block text-sm text-slate-500">Less noise. More signal.</span></div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
 
                     {/* Featured article */}
-                    <FadeIn className="col-span-1 sm:col-span-2 lg:col-span-3 bg-gradient-to-br from-blue-50 to-red-50 rounded-3xl border border-blue-100 p-5 sm:p-6 shadow-sm">
-                        <p className="text-xs font-semibold text-blue-500 uppercase tracking-widest mb-3">Featured Article</p>
+                    <FadeIn className="col-span-1 sm:col-span-2 lg:col-span-3 bg-[#0b2342] text-white p-6 sm:p-8 shadow-xl shadow-[#0b2342]/15">
+                        <p className="text-xs font-bold text-red-300 uppercase tracking-[.18em] mb-3">Featured dispatch</p>
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div>
-                                <h3 className="text-base sm:text-lg font-bold text-gray-900 leading-snug mb-1">
+                                <h3 className="display-face text-2xl sm:text-3xl leading-snug mb-2">
                                     ETF Investing: A Beginner's Guide to Building Wealth
                                 </h3>
-                                <p className="text-sm text-gray-500 max-w-xl">
+                                <p className="text-sm text-slate-300 max-w-xl">
                                     Index funds, S&amp;P 500, VWRA vs CSPX, Ireland-domiciled ETFs and the power of compounding.
                                 </p>
                                 <div className="flex items-center gap-2 mt-2">
-                                    <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-700 border border-blue-200">Investing</span>
-                                    <span className="text-xs text-gray-400">15 min read</span>
+                                    <span className="px-2 py-0.5 text-xs font-semibold bg-white/10 text-white border border-white/20">Investing</span>
+                                    <span className="text-xs text-slate-400">15 min read</span>
                                 </div>
                             </div>
                             <Link to="/articles/etf-investing" className="shrink-0">
                                 <motion.span whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
-                                    className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-semibold cursor-pointer transition-colors">
-                                    Read article →
+                                    className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#c72131] hover:bg-[#a91827] text-white text-sm font-semibold cursor-pointer transition-colors">
+                                    Read article ↗
                                 </motion.span>
                             </Link>
                         </div>
@@ -238,8 +169,8 @@ export default function Home(): JSX.Element {
 
 
                     {/* Skills */}
-                    <FadeIn className="col-span-1 sm:col-span-2 bg-white rounded-3xl border t-border-100 p-5 sm:p-6 shadow-sm">
-                        <p className="text-xs font-semibold t-text-400 uppercase tracking-widest mb-4">Stack</p>
+                    <FadeIn className="col-span-1 sm:col-span-2 bg-white border border-[#173b69]/10 p-6 sm:p-7 shadow-sm">
+                        <p className="text-xs font-bold text-[#b3192b] uppercase tracking-[.18em] mb-4">Tools I reach for</p>
                         <div className="flex flex-wrap gap-2">
                             {SKILLS.map(({ label, color }) => (
                                 <motion.span key={label}
@@ -253,8 +184,8 @@ export default function Home(): JSX.Element {
                     </FadeIn>
 
                     {/* Currently reading */}
-                    <FadeIn delay={0.05} className="bg-white rounded-3xl border t-border-100 p-6 shadow-sm">
-                        <p className="text-xs font-semibold t-text-400 uppercase tracking-widest mb-4">Reading now</p>
+                    <FadeIn delay={0.05} className="bg-white border border-[#173b69]/10 p-6 shadow-sm">
+                        <p className="text-xs font-bold text-[#b3192b] uppercase tracking-[.18em] mb-4">Reading now</p>
                         <div className="flex gap-3 items-start">
                             <span className="text-3xl">📖</span>
                             <div>
@@ -268,8 +199,8 @@ export default function Home(): JSX.Element {
                     </FadeIn>
 
                     {/* Now */}
-                    <FadeIn delay={0.08} className="bg-white rounded-3xl border t-border-100 p-6 shadow-sm">
-                        <p className="text-xs font-semibold t-text-400 uppercase tracking-widest mb-4">Now</p>
+                    <FadeIn delay={0.08} className="bg-white border border-[#173b69]/10 p-6 shadow-sm">
+                        <p className="text-xs font-bold text-[#b3192b] uppercase tracking-[.18em] mb-4">Now</p>
                         <ul className="space-y-2.5">
                             {[
                                 { e: '💻', t: 'Backend dev at Mashreq Bank' },
@@ -286,28 +217,28 @@ export default function Home(): JSX.Element {
                     </FadeIn>
 
                     {/* Hire / Teach CTA */}
-                    <FadeIn delay={0.1} className="bg-white rounded-3xl border t-border-100 p-6 shadow-sm flex flex-col justify-between gap-4">
+                    <FadeIn delay={0.1} className="bg-[#b3192b] text-white p-6 shadow-lg shadow-red-900/10 flex flex-col justify-between gap-4">
                         <div>
-                            <p className="text-xs font-semibold t-text-400 uppercase tracking-widest mb-2">Work with me</p>
-                            <p className="text-sm text-gray-500 leading-relaxed">Open to backend consulting, freelance projects, and teaching Java / Spring Boot.</p>
+                            <p className="text-xs font-bold text-red-100 uppercase tracking-[.18em] mb-2">Work with me</p>
+                            <p className="text-sm text-red-50 leading-relaxed">Open to backend consulting, freelance projects, and teaching Java / Spring Boot.</p>
                         </div>
                         <div className="flex flex-col gap-2">
                             <motion.button onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
                                 whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}
-                                className="w-full text-center py-2.5 t-btn rounded-xl text-sm font-semibold cursor-pointer">
+                                className="w-full text-center py-2.5 bg-white text-[#b3192b] text-sm font-semibold cursor-pointer">
                                 💼 Hire me
                             </motion.button>
                             <motion.button onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
                                 whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}
-                                className="w-full text-center py-2.5 rounded-xl text-sm font-semibold border t-border-200 t-text-600 hover:t-bg-50 transition cursor-pointer">
+                                className="w-full text-center py-2.5 text-sm font-semibold border border-white/40 text-white hover:bg-white/10 transition cursor-pointer">
                                 📚 Learn from me
                             </motion.button>
                         </div>
                     </FadeIn>
 
                     {/* About blurb */}
-                    <FadeIn delay={0.12} className="md:col-span-2 lg:col-span-1 bg-white rounded-3xl border t-border-100 p-6 shadow-sm">
-                        <p className="text-xs font-semibold t-text-400 uppercase tracking-widest mb-3">A bit more</p>
+                    <FadeIn delay={0.12} className="md:col-span-2 lg:col-span-1 bg-white border border-[#173b69]/10 p-6 shadow-sm">
+                        <p className="text-xs font-bold text-[#b3192b] uppercase tracking-[.18em] mb-3">A bit more</p>
                         <p className="text-sm text-gray-500 leading-relaxed">
                             I lost 20 kg not through a diet plan but through curiosity — understanding how the body actually works.
                             Same energy goes into investing: slow, intentional, no noise.
@@ -318,13 +249,13 @@ export default function Home(): JSX.Element {
                         </Link>
                     </FadeIn>
 
+                    </div>
                 </div>
             </section>
-            {/* ── CONTACT ── */}
-            <section className="w-full border-t t-border-100 bg-white" id="contact">
+            <section className="w-full border-t border-[#173b69]/10 bg-white" id="contact">
                 <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16">
-                    <p className="text-xs font-semibold t-text-400 uppercase tracking-widest mb-2">Get in touch</p>
-                    <h2 className="text-2xl font-bold text-gray-900 mb-1">Say hello 👋</h2>
+                    <p className="text-xs font-bold text-[#b3192b] uppercase tracking-[.18em] mb-2">Get in touch</p>
+                    <h2 className="display-face text-3xl text-[#0b2342] mb-1">Say hello.</h2>
                     <p className="text-sm text-gray-400 mb-8">
                         No login needed. Just pick a topic and send — I read every message.
                     </p>

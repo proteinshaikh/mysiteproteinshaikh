@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,19 +6,19 @@
 
 /* ── Theme variables ─────────────────────────────────────── */
 :root, [data-theme="american"] {
-  --c-50:  #eff6ff;
-  --c-100: #dbeafe;
-  --c-200: #bfdbfe;
-  --c-300: #93c5fd;
-  --c-400: #60a5fa;
-  --c-500: #3b82f6;
-  --c-600: #2563eb;
-  --c-700: #1d4ed8;
-  --c-grad-from: #eff6ff;
-  --c-grad-to:   #fef2f2;
-  --c-text:      #2563eb;
-  --c-badge-bg:  #eff6ff;
-  --c-badge-border: #bfdbfe;
+  --c-50:  #eef3fa;
+  --c-100: #d7e1f1;
+  --c-200: #b9cae0;
+  --c-300: #89a5c8;
+  --c-400: #5279aa;
+  --c-500: #1d4d86;
+  --c-600: #123561;
+  --c-700: #0b2342;
+  --c-grad-from: #f4f7fb;
+  --c-grad-to:   #fdf2f2;
+  --c-text:      #123561;
+  --c-badge-bg:  #eef3fa;
+  --c-badge-border: #b9cae0;
 }
 
 /* ── Theme utility classes ───────────────────────────────── */
@@ -36,13 +36,13 @@
 .t-shadow-200 { --tw-shadow-color: var(--c-200); }
 
 .t-btn {
-  background-color: #2563eb;
+  background-color: #c72131;
   color: white;
 }
-.t-btn:hover { background-color: #1d4ed8; }
+.t-btn:hover { background-color: #a91827; }
 
 .t-hero-grad {
-  background: linear-gradient(135deg, #eff6ff 0%, white 50%, #fef2f2 100%);
+  background: radial-gradient(circle at 85% 15%, #e8edf7 0, transparent 26rem), linear-gradient(135deg, #f7f9fc 0%, white 56%, #fff7f7 100%);
 }
 
 .t-badge {
@@ -52,12 +52,19 @@
 }
 
 body {
-  font-family: 'Inter', 'Helvetica Neue', sans-serif;
-  background-color: #fafafa;
-  color: #111827;
+  font-family: 'DM Sans', 'Helvetica Neue', sans-serif;
+  background-color: #f8f8f6;
+  color: #101b2d;
   -webkit-font-smoothing: antialiased;
   line-height: 1.6;
   overflow-x: hidden;
+}
+
+.display-face { font-family: 'Playfair Display', Georgia, serif; }
+.flag-rule { background: linear-gradient(90deg, #b3192b 0 32%, #fff 32% 36%, #173b69 36% 68%, #fff 68% 72%, #b3192b 72%); }
+.paper-grid {
+  background-image: linear-gradient(rgba(23, 59, 105, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(23, 59, 105, .045) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 html {
