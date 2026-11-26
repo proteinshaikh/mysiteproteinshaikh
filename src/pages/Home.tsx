@@ -120,10 +120,10 @@ export default function Home(): JSX.Element {
             <section className="t-hero-grad overflow-hidden">
                 <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 pt-10 sm:pt-16 pb-12 sm:pb-16">
                     <div className="flag-rule w-24 h-1 mb-7" />
-                    <div className="grid lg:grid-cols-[1.2fr_.8fr] gap-8 lg:gap-16 items-end">
+                    <div className="grid grid-cols-[minmax(0,1fr)_7.5rem] sm:grid-cols-[minmax(0,1fr)_12rem] lg:grid-cols-[1.2fr_.8fr] gap-5 lg:gap-16 items-start lg:items-end">
                         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65 }}>
                             <p className="text-xs font-bold tracking-[.2em] uppercase text-[#b3192b] mb-4">Developer / thinker / lifelong student</p>
-                            <h1 className="display-face text-5xl sm:text-6xl lg:text-7xl leading-[.98] tracking-tight text-[#0b2342]">Building with<br /><em className="font-normal">intent.</em></h1>
+                            <h1 className="display-face text-4xl sm:text-5xl lg:text-7xl leading-[.98] tracking-tight text-[#0b2342]">Building with<br /><em className="font-normal">intent.</em></h1>
                             <p className="mt-6 max-w-xl text-lg text-slate-600 leading-relaxed">I’m Zeeshan — a software engineer who turns complex systems into useful, durable experiences. I care about the details, from code and cash flows to strength and habits.</p>
                             <p className="mt-4 min-h-[1.75rem] text-base"><Typewriter /></p>
                             <div className="mt-8 flex flex-wrap gap-3">
@@ -138,9 +138,9 @@ export default function Home(): JSX.Element {
                                 {SOCIALS.map(({ href, label, icon, color }) => <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className={`p-2 text-slate-500 transition-colors ${color}`}>{icon}</a>)}
                             </div>
                         </motion.div>
-                        <motion.div initial={{ opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .7, delay: .1 }} className="relative max-w-sm mx-auto lg:mx-0 lg:ml-auto w-full">
-                            <div className="absolute -inset-3 border border-[#b3192b]/30 translate-x-3 translate-y-3" />
-                            <div className="relative aspect-[4/5] overflow-hidden bg-[#0b2342]">
+                        <motion.div initial={{ opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .7, delay: .1 }} className="relative w-full max-w-sm ml-auto">
+                            <div className="absolute -inset-2 lg:-inset-3 border border-[#b3192b]/30 translate-x-2 translate-y-2 lg:translate-x-3 lg:translate-y-3" />
+                            <div className="relative aspect-square lg:aspect-[4/5] overflow-hidden bg-[#0b2342]">
                                 <img src={`${process.env.PUBLIC_URL}/fit.jpeg`} alt="Zeeshan Shaikh" className="h-full w-full object-cover grayscale contrast-110 mix-blend-luminosity opacity-90" />
                                 <div className="absolute inset-0 bg-gradient-to-t from-[#0b2342]/90 via-transparent to-transparent" />
                                 <p className="absolute bottom-5 left-5 text-white text-sm font-semibold tracking-wide">Dubai, UAE <span className="text-red-300">—</span> 2026</p>
