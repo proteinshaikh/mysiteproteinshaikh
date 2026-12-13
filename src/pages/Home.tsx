@@ -17,7 +17,7 @@ const LINKS: { to?: string; href?: string; label: string }[] = [
 export default function Home(): JSX.Element {
     return (
         <>
-            <Helmet><title>Zeeshan Shaikh - Developer · Lifter · Investor</title></Helmet>
+            <Helmet><title>Zeeshan Shaikh</title></Helmet>
             <div className="page">
                 <div className="home-hero">
                     <img
