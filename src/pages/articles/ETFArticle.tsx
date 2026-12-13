@@ -1,7 +1,6 @@
-import React, { useRef, JSX } from 'react';
+import React, { JSX } from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
-import { motion, useInView } from 'framer-motion';
 import {
     AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
     XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
@@ -9,31 +8,31 @@ import {
 
 /* ── helpers ─────────────────────────────────────────────── */
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
-    const ref = useRef(null);
-    const inView = useInView(ref, { once: true, margin: '-60px' });
     return (
-        <motion.section ref={ref} className="mb-12"
-            initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, ease: 'easeOut' }}>
-            <h2 className="text-xl font-bold text-gray-900 mb-4 pb-2 border-b border-gray-100">{title}</h2>
+        <section style={{ marginBottom: 32 }}>
+            <h2 style={{ borderBottom: '1px solid #ccc', paddingBottom: 4, marginBottom: 12 }}>{title}</h2>
             {children}
-        </motion.section>
+        </section>
     );
 }
 
 function Table({ headers, rows }: { headers: string[]; rows: string[][] }) {
     return (
-        <div className="overflow-x-auto my-5">
-            <table className="w-full text-sm border-collapse">
+        <div className="table-scroll" style={{ margin: '12px 0' }}>
+            <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: 14 }}>
                 <thead>
-                    <tr className="bg-blue-50">
-                        {headers.map(h => <th key={h} className="text-left px-4 py-2.5 font-semibold text-blue-800 border border-blue-100">{h}</th>)}
+                    <tr style={{ background: '#f0f4ff' }}>
+                        {headers.map(h => (
+                            <th key={h} style={{ textAlign: 'left', padding: '6px 10px', border: '1px solid #ccc' }}>{h}</th>
+                        ))}
                     </tr>
                 </thead>
                 <tbody>
                     {rows.map((row, i) => (
-                        <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                            {row.map((cell, j) => <td key={j} className="px-4 py-2.5 border border-gray-100 text-gray-700">{cell}</td>)}
+                        <tr key={i} style={{ background: i % 2 === 0 ? '#fff' : '#f9f9f9' }}>
+                            {row.map((cell, j) => (
+                                <td key={j} style={{ padding: '6px 10px', border: '1px solid #ccc' }}>{cell}</td>
+                            ))}
                         </tr>
                     ))}
                 </tbody>
@@ -43,12 +42,12 @@ function Table({ headers, rows }: { headers: string[]; rows: string[][] }) {
 }
 
 function P({ children }: { children: React.ReactNode }) {
-    return <p className="text-gray-600 leading-relaxed mb-4">{children}</p>;
+    return <p style={{ lineHeight: 1.8, marginBottom: 12 }}>{children}</p>;
 }
 
 function Ul({ items }: { items: React.ReactNode[] }) {
     return (
-        <ul className="list-disc list-inside space-y-1.5 mb-4 text-gray-600">
+        <ul style={{ paddingLeft: 20, lineHeight: 2, marginBottom: 12 }}>
             {items.map((item, i) => <li key={i}>{item}</li>)}
         </ul>
     );
@@ -56,23 +55,19 @@ function Ul({ items }: { items: React.ReactNode[] }) {
 
 function Callout({ children }: { children: React.ReactNode }) {
     return (
-        <div className="border-l-4 border-blue-400 bg-blue-50 px-5 py-4 rounded-r-xl my-5 text-sm text-blue-900 leading-relaxed">
+        <div style={{ borderLeft: '4px solid #1d4ed8', background: '#eff6ff', padding: '10px 16px', margin: '12px 0', fontSize: 14, lineHeight: 1.7 }}>
             {children}
         </div>
     );
 }
 
 function ChartCard({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
-    const ref = useRef(null);
-    const inView = useInView(ref, { once: true, margin: '-40px' });
     return (
-        <motion.div ref={ref} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 my-6"
-            initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, ease: 'easeOut' }}>
-            <p className="text-sm font-semibold text-gray-800 mb-0.5">{title}</p>
-            {subtitle && <p className="text-xs text-gray-400 mb-4">{subtitle}</p>}
+        <div style={{ border: '1px solid #ccc', padding: 16, margin: '16px 0' }}>
+            <p style={{ fontWeight: 'bold', marginBottom: 2 }}>{title}</p>
+            {subtitle && <p style={{ fontSize: 12, color: '#888', marginBottom: 12 }}>{subtitle}</p>}
             {children}
-        </motion.div>
+        </div>
     );
 }
 
@@ -125,44 +120,35 @@ export default function ETFArticle(): JSX.Element {
         <>
             <Helmet><title>ETF Investing: A Beginner's Guide · Zeeshan Shaikh</title></Helmet>
 
-            {/* Hero */}
-            <div className="w-full bg-gradient-to-br from-blue-50 via-white to-red-50 border-b border-blue-100">
-                <div className="max-w-3xl mx-auto px-6 lg:px-12 py-14">
-                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
-                        <Link to="/" className="inline-flex items-center gap-1.5 text-xs text-blue-500 hover:text-blue-700 font-medium mb-6 transition-colors">
-                            ← Back to home
-                        </Link>
-                        <div className="flex items-center gap-2 mb-4">
-                            <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700 border border-blue-200">Investing</span>
-                            <span className="text-xs text-gray-400">· 15 min read</span>
-                        </div>
-                        <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 leading-tight mb-4">
-                            ETF Investing: A Beginner's Guide to Building Wealth Through the Stock Market
-                        </h1>
-                        <p className="text-gray-500 text-base leading-relaxed">
-                            Understanding index funds, S&P 500, global diversification, Ireland-domiciled ETFs and the power of long-term investing.
-                        </p>
-                        {/* Author — photo beside name */}
-                        <div className="flex items-center gap-3 mt-6">
-                            <img
-                                src={`${process.env.PUBLIC_URL}/fit.jpeg`}
-                                alt="Zeeshan Shaikh"
-                                className="w-10 h-10 rounded-full object-cover border-2 border-white shadow"
-                            />
-                            <div>
-                                <p className="text-sm font-semibold text-gray-800">Zeeshan Shaikh</p>
-                                <p className="text-xs text-gray-400">Developer · Lifter · Investor</p>
-                            </div>
-                        </div>
-                    </motion.div>
-                </div>
-            </div>
+            <div className="page">
 
-            {/* Body */}
-            <motion.div
-                initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.45 }}
-                className="max-w-3xl mx-auto px-6 lg:px-12 py-12"
-            >
+                <Link to="/learnings" style={{ color: '#00f', fontSize: 14 }}>← Back to Learnings</Link>
+
+                <div style={{ margin: '16px 0 4px' }}>
+                    <span style={{ fontSize: 12, background: '#dbeafe', color: '#1d4ed8', padding: '2px 8px', marginRight: 8 }}>Investing</span>
+                    <span style={{ fontSize: 12, color: '#888' }}>15 min read</span>
+                </div>
+
+                <h1 style={{ fontSize: 24, lineHeight: 1.3, marginBottom: 8 }}>
+                    ETF Investing: A Beginner's Guide to Building Wealth Through the Stock Market
+                </h1>
+                <p style={{ color: '#555', marginBottom: 16 }}>
+                    Understanding index funds, S&P 500, global diversification, Ireland-domiciled ETFs and the power of long-term investing.
+                </p>
+
+                {/* Author */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24, borderBottom: '1px solid #ccc', paddingBottom: 16 }}>
+                    <img
+                        src={`${process.env.PUBLIC_URL}/fit.jpeg`}
+                        alt="Zeeshan Shaikh"
+                        style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover' }}
+                    />
+                    <div>
+                        <p style={{ margin: 0, fontWeight: 'bold', fontSize: 14 }}>Zeeshan Shaikh</p>
+                        <p style={{ margin: 0, fontSize: 12, color: '#888' }}>Developer · Lifter · Investor</p>
+                    </div>
+                </div>
+
                 <Section title="Introduction: Why I Started Looking at ETFs">
                     <P>For a long time, investing in the stock market seemed complicated — thousands of companies, different exchanges, endless opinions. But the more I learned, the more I realised building wealth doesn't require picking individual stocks.</P>
                     <P>One concept that changed everything for me was <strong>Exchange-Traded Funds (ETFs)</strong> — a single investment that holds hundreds or thousands of companies at once.</P>
@@ -208,7 +194,6 @@ export default function ETFArticle(): JSX.Element {
                     <P>For international investors, where an ETF is registered matters — it affects taxes, estate planning and regulatory protections.</P>
                     <Callout>Ireland has a tax treaty with the US allowing qualifying Irish funds to receive US dividends at 15% withholding tax — vs 30% for non-treaty investors.</Callout>
 
-                    {/* Withholding tax bar chart */}
                     <ChartCard title="Dividend Withholding Tax Rate" subtitle="Ireland-domiciled ETFs benefit from the US-Ireland tax treaty">
                         <ResponsiveContainer width="100%" height={200}>
                             <BarChart data={withholdingData} barSize={60}>
@@ -216,7 +201,7 @@ export default function ETFArticle(): JSX.Element {
                                 <XAxis dataKey="label" tick={{ fontSize: 11 }} />
                                 <YAxis tickFormatter={v => `${v}%`} tick={{ fontSize: 11 }} domain={[0, 35]} />
                                 <Tooltip formatter={(v) => `${Number(v)}%`} />
-                                <Bar dataKey="rate" radius={[6, 6, 0, 0]}>
+                                <Bar dataKey="rate" radius={[4, 4, 0, 0]}>
                                     {withholdingData.map((d, i) => <Cell key={i} fill={d.fill} />)}
                                 </Bar>
                             </BarChart>
@@ -233,13 +218,11 @@ export default function ETFArticle(): JSX.Element {
                 <Section title="6. VWRA: Investing in the Entire World">
                     <P>VWRA (Vanguard FTSE All-World UCITS ETF, Ireland) gives you exposure to thousands of companies across developed and emerging markets. You don't have to predict which country wins the next 30 years.</P>
 
-                    {/* VWRA allocation pie */}
                     <ChartCard title="VWRA Approximate Geographic Allocation" subtitle="US dominates but you get global exposure">
                         <ResponsiveContainer width="100%" height={260}>
                             <PieChart>
                                 <Pie data={vwraAllocation} dataKey="value" nameKey="name"
-                                    cx="50%" cy="50%" outerRadius={90} innerRadius={50}
-                                    paddingAngle={3} animationBegin={0} animationDuration={900}>
+                                    cx="50%" cy="50%" outerRadius={90} innerRadius={50} paddingAngle={3}>
                                     {vwraAllocation.map((d, i) => <Cell key={i} fill={d.color} />)}
                                 </Pie>
                                 <Tooltip formatter={(v) => `${Number(v)}%`} />
@@ -268,7 +251,6 @@ export default function ETFArticle(): JSX.Element {
                 <Section title="8. Understanding Expense Ratios">
                     <P>Every ETF charges an annual Total Expense Ratio (TER). Small differences compound significantly over decades.</P>
 
-                    {/* TER bar chart */}
                     <ChartCard title="ETF Expense Ratios (TER)" subtitle="Lower is better — costs compound just like returns do">
                         <ResponsiveContainer width="100%" height={220}>
                             <BarChart data={terData} barSize={50}>
@@ -276,7 +258,7 @@ export default function ETFArticle(): JSX.Element {
                                 <XAxis dataKey="name" tick={{ fontSize: 12 }} />
                                 <YAxis tickFormatter={v => `${v}%`} tick={{ fontSize: 11 }} domain={[0, 0.25]} />
                                 <Tooltip formatter={(v) => `${Number(v)}%`} />
-                                <Bar dataKey="ter" radius={[6, 6, 0, 0]}>
+                                <Bar dataKey="ter" radius={[4, 4, 0, 0]}>
                                     {terData.map((d, i) => <Cell key={i} fill={d.fill} />)}
                                 </Bar>
                             </BarChart>
@@ -289,7 +271,6 @@ export default function ETFArticle(): JSX.Element {
                 <Section title="9. How Compounding Builds Wealth">
                     <P>Compounding is earning returns on your returns. Invest $500/month at an assumed 8% annual return and watch what happens:</P>
 
-                    {/* Compounding area chart */}
                     <ChartCard title="$500/month at 8% Annual Return" subtitle="Hypothetical illustration — real markets fluctuate">
                         <ResponsiveContainer width="100%" height={280}>
                             <AreaChart data={compoundData}>
@@ -308,8 +289,8 @@ export default function ETFArticle(): JSX.Element {
                                 <YAxis tickFormatter={formatUSD} tick={{ fontSize: 11 }} />
                                 <Tooltip formatter={(v) => formatUSD(Number(v))} />
                                 <Legend iconType="circle" iconSize={10} wrapperStyle={{ fontSize: 12 }} />
-                                <Area type="monotone" dataKey="invested"  name="Total Invested"  stroke="#ef4444" fill="url(#investedGrad)"  strokeWidth={2} animationDuration={1200} />
-                                <Area type="monotone" dataKey="portfolio" name="Portfolio Value" stroke="#1d4ed8" fill="url(#portfolioGrad)" strokeWidth={2.5} animationDuration={1400} />
+                                <Area type="monotone" dataKey="invested"  name="Total Invested"  stroke="#ef4444" fill="url(#investedGrad)"  strokeWidth={2} />
+                                <Area type="monotone" dataKey="portfolio" name="Portfolio Value" stroke="#1d4ed8" fill="url(#portfolioGrad)" strokeWidth={2.5} />
                             </AreaChart>
                         </ResponsiveContainer>
                     </ChartCard>
@@ -320,7 +301,6 @@ export default function ETFArticle(): JSX.Element {
                 <Section title="10. Dollar-Cost Averaging in Action">
                     <P>Investing a fixed amount every month means you buy more units when prices are low and fewer when prices are high — naturally averaging your cost over time.</P>
 
-                    {/* DCA chart */}
                     <ChartCard title="Dollar-Cost Averaging — $500/month" subtitle="Lower prices = more units purchased automatically">
                         <ResponsiveContainer width="100%" height={240}>
                             <BarChart data={dollarCostData}>
@@ -330,8 +310,8 @@ export default function ETFArticle(): JSX.Element {
                                 <YAxis yAxisId="right" orientation="right" tickFormatter={v => `${v} u`} tick={{ fontSize: 11 }} />
                                 <Tooltip />
                                 <Legend iconType="circle" iconSize={10} wrapperStyle={{ fontSize: 12 }} />
-                                <Bar yAxisId="left"  dataKey="price" name="ETF Price ($)"   fill="#1d4ed8" radius={[4,4,0,0]} animationDuration={1000} />
-                                <Bar yAxisId="right" dataKey="units" name="Units Bought"    fill="#ef4444" radius={[4,4,0,0]} animationDuration={1200} />
+                                <Bar yAxisId="left"  dataKey="price" name="ETF Price ($)" fill="#1d4ed8" radius={[4,4,0,0]} />
+                                <Bar yAxisId="right" dataKey="units" name="Units Bought"  fill="#ef4444" radius={[4,4,0,0]} />
                             </BarChart>
                         </ResponsiveContainer>
                     </ChartCard>
@@ -361,32 +341,24 @@ export default function ETFArticle(): JSX.Element {
                     <Ul items={[
                         <span><strong>John C. Bogle</strong> — The Little Book of Common Sense Investing</span>,
                         <span><strong>JL Collins</strong> — The Simple Path to Wealth</span>,
-                        <span><strong>Bogleheads</strong> — bogleheads.org (community + wiki)</span>,
+                        <span><strong>Bogleheads</strong> — <a href="https://bogleheads.org" target="_blank" rel="noopener noreferrer" style={{ color: '#00f' }}>bogleheads.org</a></span>,
                     ]} />
                 </Section>
 
-                {/* Conclusion */}
-                <div className="bg-gradient-to-br from-blue-50 to-red-50 rounded-2xl border border-blue-100 p-7 mb-10">
-                    <h2 className="text-lg font-bold text-gray-900 mb-3">Conclusion: Keep It Simple and Think Long Term</h2>
-                    <p className="text-gray-600 leading-relaxed mb-3">
-                        The more I learn about investing, the more I appreciate simplicity. A well-diversified, low-cost ETF portfolio lets ordinary people own thousands of businesses around the world.
-                    </p>
-                    <p className="text-blue-800 font-semibold text-sm">
-                        The objective isn't to get rich overnight. It's to build wealth patiently over decades.
-                    </p>
+                <div style={{ border: '1px solid #ccc', padding: 16, marginBottom: 24 }}>
+                    <h2 style={{ marginTop: 0 }}>Conclusion: Keep It Simple and Think Long Term</h2>
+                    <P>The more I learn about investing, the more I appreciate simplicity. A well-diversified, low-cost ETF portfolio lets ordinary people own thousands of businesses around the world.</P>
+                    <p style={{ fontWeight: 'bold' }}>The objective isn't to get rich overnight. It's to build wealth patiently over decades.</p>
                 </div>
 
-                {/* Disclaimer */}
-                <p className="text-xs text-gray-400 leading-relaxed border-t border-gray-100 pt-6 italic">
+                <p style={{ fontSize: 12, color: '#888', borderTop: '1px solid #ccc', paddingTop: 12, fontStyle: 'italic' }}>
                     Disclaimer: This article represents personal learning and educational observations, not financial advice or a recommendation to buy or sell any security. ETF structures, fees, tax treatment and regulations can change. Always research individual funds and consider your own tax residency and financial circumstances before investing.
                 </p>
 
-                <div className="mt-8">
-                    <Link to="/" className="inline-flex items-center gap-1.5 text-sm text-blue-600 hover:text-blue-800 font-medium transition-colors">
-                        ← Back to home
-                    </Link>
+                <div style={{ marginTop: 16 }}>
+                    <Link to="/learnings" style={{ color: '#00f' }}>← Back to Learnings</Link>
                 </div>
-            </motion.div>
+            </div>
         </>
     );
 }
