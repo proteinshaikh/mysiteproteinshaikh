@@ -66,15 +66,15 @@ p  { margin: 0 0 0.8em; }
 .home-hero-text h1 { font-size: 26px; margin: 0 0 4px; }
 .home-hero-text p  { margin: 0 0 4px; }
 
-/* ── home links: two columns on wider screens ── */
-.home-links {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+/* ── home two-column split ── */
+.home-cols {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 2px 32px;
-    line-height: 2;
+    gap: 16px 48px;
+}
+
+@media (max-width: 540px) {
+    .home-cols { grid-template-columns: 1fr; gap: 24px; }
 }
 
 /* ── responsive tables ── */

@@ -2,12 +2,13 @@ import React, { JSX } from 'react';
 import { Link } from 'react-router-dom';
 
 const NAV_LINKS = [
-    { to: '/',          label: 'Home'      },
-    { to: '/about',     label: 'About'     },
-    { to: '/resume',    label: 'Resume'    },
-    { to: '/learnings', label: 'Learnings' },
-    { to: '/books',     label: 'Books'     },
-    { to: '/contact',   label: 'Contact'   },
+    { to: '/',             label: 'Home'         },
+    { to: '/about',        label: 'About'        },
+    { to: '/cv',           label: 'CV'           },
+    { to: '/cover-letter', label: 'Cover Letter' },
+    { to: '/learnings',    label: 'Writings'     },
+    { to: '/books',        label: 'Books'        },
+    { to: '/contact',      label: 'Contact'      },
 ];
 
 function Navbar(): JSX.Element {

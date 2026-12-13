@@ -10,22 +10,16 @@ const ARTICLES = [
         to: '/articles/etf-investing',
     },
     {
-        title: 'How I Lost 20kg - The Science Behind Calorie Deficit',
-        tag: 'Fitness',
-        readTime: '12 min read',
-        to: '/articles/calorie-deficit',
+        title: "Warren Buffett's Mental Models - What I Actually Apply",
+        tag: 'Investing',
+        readTime: '13 min read',
+        to: '/articles/buffett-mental-models',
     },
     {
         title: 'Microservices in Production - Lessons from Banking',
         tag: 'Engineering',
         readTime: '14 min read',
         to: '/articles/microservices',
-    },
-    {
-        title: "Warren Buffett's Mental Models - What I Actually Apply",
-        tag: 'Investing',
-        readTime: '13 min read',
-        to: '/articles/buffett-mental-models',
     },
     {
         title: 'Spring Boot Internals - What Happens When You Hit Run',
@@ -38,10 +32,10 @@ const ARTICLES = [
 export default function LearningsPage(): JSX.Element {
     return (
         <>
-            <Helmet><title>Learnings · Zeeshan Shaikh</title></Helmet>
+            <Helmet><title>Writings · Zeeshan Shaikh</title></Helmet>
             <div className="page">
-                <h1>Learnings</h1>
-                <p>Articles on engineering, investing and fitness - written from experience, not theory.</p>
+                <h1>Writings</h1>
+                <p>On engineering and investing - written from experience, not theory.</p>
                 <hr style={{ margin: '16px 0' }} />
                 <ul style={{ listStyle: 'none', padding: 0 }}>
                     {ARTICLES.map(({ title, tag, readTime, to }) => (

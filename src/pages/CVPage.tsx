@@ -1,14 +1,14 @@
 import React, { JSX } from 'react';
 import { Helmet } from 'react-helmet';
 
-export default function ResumePage(): JSX.Element {
+export default function CVPage(): JSX.Element {
     return (
         <>
-            <Helmet><title>Resume · Zeeshan Shaikh</title></Helmet>
+            <Helmet><title>CV · Zeeshan Shaikh</title></Helmet>
             <div className="page">
-                <h1>Zeeshan Shaikh</h1>
+                <h1>Curriculum Vitae</h1>
                 <p>
-                    Senior Software Developer · Java · Spring Boot · Microservices · Banking &amp; FinTech<br />
+                    Zeeshan Shaikh · Senior Software Developer<br />
                     📍 Dubai, UAE ·{' '}
                     <a href="tel:+971557436491">+971 55 743 6491</a> ·{' '}
                     <a href="mailto:ershaikhzeeshan@gmail.com">ershaikhzeeshan@gmail.com</a> ·{' '}
@@ -20,9 +20,9 @@ export default function ResumePage(): JSX.Element {
 
                 <h2>Profile</h2>
                 <p>
-                    Senior Java Backend Developer with 10+ years of experience focused on scalable microservices and
-                    high-performance backend systems. Java 8+, Spring Boot, REST APIs, JPA, Kafka, SQL, Azure, Docker, Kubernetes.
-                    Banking and financial applications.
+                    Senior Java Backend Developer with 10+ years of experience building scalable microservices and
+                    high-performance backend systems in banking and fintech. Java 8+, Spring Boot, REST APIs, JPA,
+                    Kafka, SQL, Azure, Docker, Kubernetes.
                 </p>
 
                 <h2>Core Technology</h2>
@@ -51,7 +51,7 @@ export default function ResumePage(): JSX.Element {
                 <h2>Experience</h2>
                 {[
                     {
-                        role: 'Senior Software Developer', company: 'Mashreq Bank, Dubai', period: '2023 – Present',
+                        role: 'Senior Software Developer', company: 'Mashreq Bank, Dubai', period: '2023 - Present',
                         points: [
                             'Designed and maintained Java/Spring Boot microservices for money-transfer applications.',
                             'Implemented secure REST APIs for microservices and external system communication.',
@@ -66,7 +66,7 @@ export default function ResumePage(): JSX.Element {
                         ],
                     },
                     {
-                        role: 'Software Developer', company: 'Deloitte', period: '2020 – 2023',
+                        role: 'Software Developer', company: 'Deloitte', period: '2020 - 2023',
                         points: [
                             'Custom logging and monitoring using Azure Application Insights.',
                             'Reusable API wrappers and microservice maintenance.',
@@ -77,7 +77,7 @@ export default function ResumePage(): JSX.Element {
                         points: ['Microservices architecture design and component definition.'],
                     },
                     {
-                        role: 'Software Developer', company: 'LTIMindtree', period: '2016 – 2020',
+                        role: 'Software Developer', company: 'LTIMindtree', period: '2016 - 2020',
                         points: [
                             "Developed 'My Task' feature for task tracking.",
                             'Core modules in Java 8+, Spring Boot, microservices.',
@@ -94,8 +94,8 @@ export default function ResumePage(): JSX.Element {
 
                 <h2>Education</h2>
                 <p>
-                    <strong>Bachelor of Engineering</strong> - University of Mumbai (2012–2016)<br />
-                    🏅 Microsoft Certified: Azure Fundamentals
+                    <strong>Bachelor of Engineering</strong> - University of Mumbai (2012-2016)<br />
+                    Microsoft Certified: Azure Fundamentals
                 </p>
             </div>
         </>
