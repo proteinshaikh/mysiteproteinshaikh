@@ -87,14 +87,14 @@ export default function MicroservicesArticle(): JSX.Element {
                 </div>
 
                 <h1 style={{ fontSize: 24, lineHeight: 1.3, marginBottom: 8 }}>
-                    Microservices in Production — Lessons from Banking
+                    Microservices in Production - Lessons from Banking
                 </h1>
                 <p style={{ color: '#555', marginBottom: 16 }}>
                     What nobody tells you about running microservices at scale in a real financial institution. Kafka, distributed tracing, failure modes and the stuff that actually breaks.
                 </p>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24, borderBottom: '1px solid #ccc', paddingBottom: 16 }}>
-                    <img src={`${process.env.PUBLIC_URL}/fit.jpeg`} alt="Zeeshan Shaikh"
+                    <img src={`${process.env.PUBLIC_URL}/fit.jpeg`} alt="Zeeshan Shaikh" className="bw"
                         style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover' }} />
                     <div>
                         <p style={{ margin: 0, fontWeight: 'bold', fontSize: 14 }}>Zeeshan Shaikh</p>
@@ -103,7 +103,7 @@ export default function MicroservicesArticle(): JSX.Element {
                 </div>
 
                 <Section title="Context">
-                    <P>I've spent the last several years building backend systems in banking — at Deloitte, Innovations Group, and Mashreq Bank. The systems handle money transfers, card management, payment gateway integrations, and real-time notifications. They run 24/7. They cannot go down.</P>
+                    <P>I've spent the last several years building backend systems in banking - at Deloitte, Innovations Group, and Mashreq Bank. The systems handle money transfers, card management, payment gateway integrations, and real-time notifications. They run 24/7. They cannot go down.</P>
                     <P>This article is not a tutorial on how to build microservices. It's about what I've learned from running them in production, where the theory meets reality and reality usually wins.</P>
                     <Callout>The hardest problems in distributed systems are not technical. They're operational. Anyone can build a microservice. Very few teams can operate one reliably at 3am.</Callout>
                 </Section>
@@ -117,8 +117,8 @@ export default function MicroservicesArticle(): JSX.Element {
                     ]} />
                 </Section>
 
-                <Section title="2. Service Latency — What the Numbers Look Like">
-                    <P>In production, you care about percentiles, not averages. An average response time of 50ms means nothing if 1% of requests take 2 seconds — that's thousands of users per day having a bad experience.</P>
+                <Section title="2. Service Latency - What the Numbers Look Like">
+                    <P>In production, you care about percentiles, not averages. An average response time of 50ms means nothing if 1% of requests take 2 seconds - that's thousands of users per day having a bad experience.</P>
                     <P>We track p50 (median), p95, and p99. The gap between p50 and p99 tells you how bad your tail latency is.</P>
                     <ChartCard title="Service Latency Percentiles (ms)" subtitle="p99 tail latency is what users actually experience at worst">
                         <ResponsiveContainer width="100%" height={260}>
@@ -136,7 +136,7 @@ export default function MicroservicesArticle(): JSX.Element {
                     </ChartCard>
                 </Section>
 
-                <Section title="3. The Incident — Error Rate Spike">
+                <Section title="3. The Incident - Error Rate Spike">
                     <P>Every team running microservices in production will have an incident. Here's a real pattern I've seen: a downstream payment gateway starts responding slowly. Your service keeps retrying. Thread pools fill up. Your service starts timing out. The error rate spikes.</P>
                     <ChartCard title="Error Rate During an Incident (%)" subtitle="A downstream timeout cascades into a service-wide error spike">
                         <ResponsiveContainer width="100%" height={240}>
@@ -152,7 +152,7 @@ export default function MicroservicesArticle(): JSX.Element {
                     <P>The fix: circuit breakers. When a downstream service fails repeatedly, stop calling it. Return a fallback. Let it recover. Resilience4j is the standard library for this in Spring Boot.</P>
                 </Section>
 
-                <Section title="4. Kafka — Event-Driven Architecture">
+                <Section title="4. Kafka - Event-Driven Architecture">
                     <P>We use Apache Kafka extensively for asynchronous communication between services. Instead of Service A calling Service B directly (synchronous, tight coupling), Service A publishes an event to a Kafka topic. Service B consumes it when ready.</P>
                     <Ul items={[
                         <span><strong>Decoupling:</strong> Services don't need to know about each other.</span>,
@@ -162,9 +162,9 @@ export default function MicroservicesArticle(): JSX.Element {
                     ]} />
                 </Section>
 
-                <Section title="5. Kafka Consumer Lag — The Silent Killer">
+                <Section title="5. Kafka Consumer Lag - The Silent Killer">
                     <P>Consumer lag is the number of messages in a Kafka topic that haven't been processed yet. In normal operation it's near zero. When a consumer slows down or crashes, lag builds up. If it builds up faster than you can process, you have a problem.</P>
-                    <ChartCard title="Kafka Consumer Lag During a Consumer Slowdown" subtitle="Lag spikes when consumer processing time increases — recovers after scaling">
+                    <ChartCard title="Kafka Consumer Lag During a Consumer Slowdown" subtitle="Lag spikes when consumer processing time increases - recovers after scaling">
                         <ResponsiveContainer width="100%" height={240}>
                             <LineChart data={kafkaLagData}>
                                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -185,9 +185,9 @@ export default function MicroservicesArticle(): JSX.Element {
                     <Callout>Without distributed tracing, debugging a production issue in microservices is like debugging a program with no stack trace. You're guessing.</Callout>
                 </Section>
 
-                <Section title="7. Idempotency — The Most Underrated Concept">
+                <Section title="7. Idempotency - The Most Underrated Concept">
                     <P>In banking, the same payment request must never be processed twice. Networks are unreliable. Clients retry. Services crash mid-processing. You need idempotency.</P>
-                    <P>An idempotent operation produces the same result no matter how many times it's called with the same input. We implement this with idempotency keys — a unique ID sent with each request. Before processing, we check if we've seen this key before. If yes, return the cached result. If no, process and store.</P>
+                    <P>An idempotent operation produces the same result no matter how many times it's called with the same input. We implement this with idempotency keys - a unique ID sent with each request. Before processing, we check if we've seen this key before. If yes, return the cached result. If no, process and store.</P>
                     <Ul items={[
                         <span>Client generates a UUID for each payment request.</span>,
                         <span>Server checks a Redis cache or database for that UUID.</span>,
@@ -196,9 +196,9 @@ export default function MicroservicesArticle(): JSX.Element {
                     ]} />
                 </Section>
 
-                <Section title="8. Database Per Service — The Ideal vs Reality">
+                <Section title="8. Database Per Service - The Ideal vs Reality">
                     <P>The textbook says each microservice should own its own database. No shared databases. This ensures loose coupling and independent deployability.</P>
-                    <P>Reality in a bank: you often inherit a shared Oracle database that's been running for 15 years. You can't just split it overnight. The pragmatic approach is to isolate access — each service only reads/writes its own schema, even if they're on the same physical database. You work toward the ideal incrementally.</P>
+                    <P>Reality in a bank: you often inherit a shared Oracle database that's been running for 15 years. You can't just split it overnight. The pragmatic approach is to isolate access - each service only reads/writes its own schema, even if they're on the same physical database. You work toward the ideal incrementally.</P>
                 </Section>
 
                 <Section title="9. What Actually Breaks in Production">
@@ -221,13 +221,13 @@ export default function MicroservicesArticle(): JSX.Element {
                         <span><strong>Design for failure.</strong> Every network call will fail eventually. Handle it gracefully.</span>,
                         <span><strong>Keep services small but not micro.</strong> A service that does one thing is good. A service that does one endpoint is usually too small.</span>,
                         <span><strong>Async where possible.</strong> Synchronous chains of service calls are fragile. Kafka decouples and buffers.</span>,
-                        <span><strong>Test your failure modes.</strong> Chaos engineering — deliberately killing services — reveals assumptions you didn't know you were making.</span>,
+                        <span><strong>Test your failure modes.</strong> Chaos engineering - deliberately killing services - reveals assumptions you didn't know you were making.</span>,
                     ]} />
                 </Section>
 
                 <div style={{ border: '1px solid #ccc', padding: 16, marginBottom: 24 }}>
                     <h2 style={{ marginTop: 0 }}>Conclusion</h2>
-                    <P>Microservices are not inherently better than monoliths. They're a trade-off. The teams that succeed with them invest heavily in observability, operational discipline, and failure handling — not just in writing the services themselves.</P>
+                    <P>Microservices are not inherently better than monoliths. They're a trade-off. The teams that succeed with them invest heavily in observability, operational discipline, and failure handling - not just in writing the services themselves.</P>
                     <p style={{ fontWeight: 'bold' }}>The architecture is the easy part. Operating it at 3am is the real job.</p>
                 </div>
 

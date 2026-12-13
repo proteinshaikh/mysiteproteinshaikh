@@ -80,14 +80,14 @@ export default function BuffettArticle(): JSX.Element {
                 </div>
 
                 <h1 style={{ fontSize: 24, lineHeight: 1.3, marginBottom: 8 }}>
-                    Warren Buffett's Mental Models — What I Actually Apply
+                    Warren Buffett's Mental Models - What I Actually Apply
                 </h1>
                 <p style={{ color: '#555', marginBottom: 16 }}>
                     Not a summary of his letters. A personal account of which ideas from Buffett changed how I think about businesses, patience and risk.
                 </p>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24, borderBottom: '1px solid #ccc', paddingBottom: 16 }}>
-                    <img src={`${process.env.PUBLIC_URL}/fit.jpeg`} alt="Zeeshan Shaikh"
+                    <img src={`${process.env.PUBLIC_URL}/fit.jpeg`} alt="Zeeshan Shaikh" className="bw"
                         style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover' }} />
                     <div>
                         <p style={{ margin: 0, fontWeight: 'bold', fontSize: 14 }}>Zeeshan Shaikh</p>
@@ -96,10 +96,10 @@ export default function BuffettArticle(): JSX.Element {
                 </div>
 
                 <Section title="Why Buffett">
-                    <P>I came to Buffett the way most people do — through the numbers. The compounding record is extraordinary. $10,000 invested in Berkshire Hathaway in 1965 would be worth tens of millions today. The S&P 500 over the same period returned roughly 100x. Berkshire returned over 40,000x.</P>
+                    <P>I came to Buffett the way most people do - through the numbers. The compounding record is extraordinary. $10,000 invested in Berkshire Hathaway in 1965 would be worth tens of millions today. The S&P 500 over the same period returned roughly 100x. Berkshire returned over 40,000x.</P>
                     <P>But the numbers aren't what changed how I think. It was the reasoning behind them. Buffett's annual letters are the best free business education available. I've read them all.</P>
 
-                    <ChartCard title="Berkshire vs S&P 500 — Indexed to 100 (1965)" subtitle="Hypothetical illustration of long-term compounding difference">
+                    <ChartCard title="Berkshire vs S&P 500 - Indexed to 100 (1965)" subtitle="Hypothetical illustration of long-term compounding difference">
                         <ResponsiveContainer width="100%" height={260}>
                             <LineChart data={berkshireData}>
                                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -115,13 +115,13 @@ export default function BuffettArticle(): JSX.Element {
                 </Section>
 
                 <Section title="1. Price Is What You Pay, Value Is What You Get">
-                    <P>This is the foundation of everything. A stock is not a ticker symbol — it's a fractional ownership of a real business. The question is never "is this a good company?" The question is "is this a good company at this price?"</P>
+                    <P>This is the foundation of everything. A stock is not a ticker symbol - it's a fractional ownership of a real business. The question is never "is this a good company?" The question is "is this a good company at this price?"</P>
                     <P>I used to look at a stock going up and think it was a good investment. Now I think about what the business earns, what it will likely earn in 10 years, and what I'm paying for that stream of earnings today.</P>
-                    <Callout>"It's far better to buy a wonderful company at a fair price than a fair company at a wonderful price." — Warren Buffett</Callout>
+                    <Callout>"It's far better to buy a wonderful company at a fair price than a fair company at a wonderful price." - Warren Buffett</Callout>
                 </Section>
 
                 <Section title="2. The Economic Moat">
-                    <P>A moat is a durable competitive advantage — something that protects a business from competition over time. Without a moat, profits attract competitors, who erode those profits until they're average.</P>
+                    <P>A moat is a durable competitive advantage - something that protects a business from competition over time. Without a moat, profits attract competitors, who erode those profits until they're average.</P>
                     <P>Types of moats Buffett looks for:</P>
                     <Ul items={[
                         <span><strong>Brand:</strong> Coca-Cola, See's Candy. People pay more for the name.</span>,
@@ -131,7 +131,7 @@ export default function BuffettArticle(): JSX.Element {
                         <span><strong>Intangibles:</strong> Patents, licences, regulatory approvals.</span>,
                     ]} />
 
-                    <ChartCard title="Return on Invested Capital (ROIC) — Buffett Holdings" subtitle="High ROIC sustained over time is the fingerprint of a moat">
+                    <ChartCard title="Return on Invested Capital (ROIC) - Buffett Holdings" subtitle="High ROIC sustained over time is the fingerprint of a moat">
                         <ResponsiveContainer width="100%" height={220}>
                             <BarChart data={moatData} barSize={40}>
                                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -147,7 +147,7 @@ export default function BuffettArticle(): JSX.Element {
                 <Section title="3. Margin of Safety">
                     <P>Even if you've correctly identified a great business, you can still overpay. The margin of safety is the gap between what you think a business is worth (intrinsic value) and what you pay for it.</P>
                     <P>If you estimate a business is worth $100/share and you buy at $70, you have a 30% margin of safety. If your estimate is wrong by 20%, you still haven't lost money. The margin of safety is your protection against being wrong.</P>
-                    <ChartCard title="Margin of Safety — Buying Below Intrinsic Value" subtitle="The lower you buy relative to intrinsic value, the more protected you are">
+                    <ChartCard title="Margin of Safety - Buying Below Intrinsic Value" subtitle="The lower you buy relative to intrinsic value, the more protected you are">
                         <ResponsiveContainer width="100%" height={180}>
                             <BarChart data={marginOfSafetyData} barSize={60} layout="vertical">
                                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -162,22 +162,22 @@ export default function BuffettArticle(): JSX.Element {
                 </Section>
 
                 <Section title="4. The Circle of Competence">
-                    <P>Buffett only invests in businesses he understands. Not businesses that sound interesting. Not businesses in exciting industries. Businesses he can model — where he understands how they make money, what could go wrong, and what the competitive landscape looks like in 10 years.</P>
-                    <P>This is why he famously avoided tech stocks for decades. Not because he thought they were bad businesses — he said he just didn't understand them well enough to be confident in a 10-year view.</P>
-                    <P>I apply this directly. I don't invest in biotech. I don't invest in commodities. I invest in businesses I can understand — consumer brands, financial services, software with switching costs. The circle is small. That's fine.</P>
+                    <P>Buffett only invests in businesses he understands. Not businesses that sound interesting. Not businesses in exciting industries. Businesses he can model - where he understands how they make money, what could go wrong, and what the competitive landscape looks like in 10 years.</P>
+                    <P>This is why he famously avoided tech stocks for decades. Not because he thought they were bad businesses - he said he just didn't understand them well enough to be confident in a 10-year view.</P>
+                    <P>I apply this directly. I don't invest in biotech. I don't invest in commodities. I invest in businesses I can understand - consumer brands, financial services, software with switching costs. The circle is small. That's fine.</P>
                 </Section>
 
-                <Section title="5. Mr. Market — The Most Useful Metaphor in Investing">
+                <Section title="5. Mr. Market - The Most Useful Metaphor in Investing">
                     <P>Graham invented this. Imagine you own a business with a partner called Mr. Market. Every day, Mr. Market offers to buy your share or sell you his at a quoted price. Some days he's euphoric and quotes a high price. Some days he's depressed and quotes a low price.</P>
                     <P>You are never obligated to trade with him. You can ignore him entirely. His job is to serve you, not to guide you. When he's irrationally pessimistic, you buy. When he's irrationally optimistic, you sell or do nothing.</P>
                     <Callout>The stock market is a voting machine in the short run and a weighing machine in the long run. Mr. Market's daily mood is noise. The underlying business value is signal.</Callout>
                 </Section>
 
-                <Section title="6. Patience — The Actual Edge">
+                <Section title="6. Patience - The Actual Edge">
                     <P>Most investors underperform not because they pick bad stocks but because they trade too much. They buy, the stock goes sideways for 18 months, they sell and buy something "more exciting." Then the original stock doubles.</P>
                     <P>Buffett's holding period is "forever" for great businesses. He bought Coca-Cola in 1988 and still holds it. The compounding of a great business over decades is extraordinary.</P>
 
-                    <ChartCard title="Patient vs Impatient Investor — $10,000 over 30 years" subtitle="Patient: 8% annual return, held. Impatient: 8% potential but 2% annual drag from trading costs and bad timing">
+                    <ChartCard title="Patient vs Impatient Investor - $10,000 over 30 years" subtitle="Patient: 8% annual return, held. Impatient: 8% potential but 2% annual drag from trading costs and bad timing">
                         <ResponsiveContainer width="100%" height={260}>
                             <LineChart data={patientData}>
                                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -193,7 +193,7 @@ export default function BuffettArticle(): JSX.Element {
                 </Section>
 
                 <Section title="7. Management Quality">
-                    <P>Buffett says he tries to invest in businesses so good that an idiot could run them — because eventually one will. But he also pays close attention to management integrity and capital allocation skill.</P>
+                    <P>Buffett says he tries to invest in businesses so good that an idiot could run them - because eventually one will. But he also pays close attention to management integrity and capital allocation skill.</P>
                     <P>Capital allocation is the most important job of a CEO. What do they do with the profits? Reinvest at high returns? Buy back shares when cheap? Pay dividends? Make acquisitions? A CEO who allocates capital well compounds shareholder value. One who doesn't destroys it.</P>
                     <Ul items={[
                         <span>Does management own significant shares? Skin in the game matters.</span>,

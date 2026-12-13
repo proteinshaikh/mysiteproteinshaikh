@@ -26,7 +26,7 @@ export default function BooksPage(): JSX.Element {
                             <ul style={{ listStyle: 'none', padding: 0 }}>
                                 {catBooks.map(book => (
                                     <li key={book.title} style={{ marginBottom: 6, borderBottom: '1px solid #eee', paddingBottom: 6 }}>
-                                        <strong>{book.title}</strong> — <span style={{ color: '#555' }}>{book.author}</span>
+                                        <strong>{book.title}</strong> - <span style={{ color: '#555' }}>{book.author}</span>
                                         <br />
                                         <small style={{ color: '#777' }}>{book.summary}</small>
                                     </li>

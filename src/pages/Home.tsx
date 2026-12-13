@@ -8,7 +8,7 @@ const LINKS: { to?: string; href?: string; label: string }[] = [
     { to: '/learnings', label: 'Learnings & Articles' },
     { to: '/books',     label: 'Bookshelf' },
     { to: '/contact',   label: 'Contact' },
-    { href: 'https://www.youtube.com/@proteinshaikhs', label: 'YouTube — @proteinshaikhs' },
+    { href: 'https://www.youtube.com/@proteinshaikhs', label: 'YouTube - @proteinshaikhs' },
     { href: 'https://linkedin.com/in/proteinshaikh',   label: 'LinkedIn' },
     { href: 'https://medium.com/@proteinshaikh',       label: 'Medium' },
     { href: 'https://github.com/proteinshaikh',        label: 'GitHub' },
@@ -17,12 +17,12 @@ const LINKS: { to?: string; href?: string; label: string }[] = [
 export default function Home(): JSX.Element {
     return (
         <>
-            <Helmet><title>Zeeshan Shaikh — Developer · Lifter · Investor</title></Helmet>
+            <Helmet><title>Zeeshan Shaikh - Developer · Lifter · Investor</title></Helmet>
             <div className="page">
                 <div className="home-hero">
                     <img
                         src={`${process.env.PUBLIC_URL}/fit.jpeg`}
-                        alt="Zeeshan Shaikh"
+                        alt="Zeeshan Shaikh" className="bw"
                     />
                     <div className="home-hero-text">
                         <h1>Zeeshan Shaikh</h1>

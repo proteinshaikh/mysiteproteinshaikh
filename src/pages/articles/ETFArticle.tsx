@@ -140,7 +140,7 @@ export default function ETFArticle(): JSX.Element {
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24, borderBottom: '1px solid #ccc', paddingBottom: 16 }}>
                     <img
                         src={`${process.env.PUBLIC_URL}/fit.jpeg`}
-                        alt="Zeeshan Shaikh"
+                        alt="Zeeshan Shaikh" className="bw"
                         style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover' }}
                     />
                     <div>
@@ -150,8 +150,8 @@ export default function ETFArticle(): JSX.Element {
                 </div>
 
                 <Section title="Introduction: Why I Started Looking at ETFs">
-                    <P>For a long time, investing in the stock market seemed complicated — thousands of companies, different exchanges, endless opinions. But the more I learned, the more I realised building wealth doesn't require picking individual stocks.</P>
-                    <P>One concept that changed everything for me was <strong>Exchange-Traded Funds (ETFs)</strong> — a single investment that holds hundreds or thousands of companies at once.</P>
+                    <P>For a long time, investing in the stock market seemed complicated - thousands of companies, different exchanges, endless opinions. But the more I learned, the more I realised building wealth doesn't require picking individual stocks.</P>
+                    <P>One concept that changed everything for me was <strong>Exchange-Traded Funds (ETFs)</strong> - a single investment that holds hundreds or thousands of companies at once.</P>
                     <Callout>My philosophy: invest regularly, keep costs low, diversify globally, and let compounding do its work.</Callout>
                 </Section>
 
@@ -176,7 +176,7 @@ export default function ETFArticle(): JSX.Element {
                 </Section>
 
                 <Section title="3. Understanding the S&P 500">
-                    <P>The S&P 500 is the world's most watched index — ~500 leading US companies including Apple, Microsoft, NVIDIA, Amazon, Alphabet, Meta and JPMorgan Chase.</P>
+                    <P>The S&P 500 is the world's most watched index - ~500 leading US companies including Apple, Microsoft, NVIDIA, Amazon, Alphabet, Meta and JPMorgan Chase.</P>
                     <Table
                         headers={['ETF', 'Domicile', 'Structure']}
                         rows={[
@@ -191,8 +191,8 @@ export default function ETFArticle(): JSX.Element {
                 </Section>
 
                 <Section title="4. US-Domiciled vs Ireland-Domiciled ETFs">
-                    <P>For international investors, where an ETF is registered matters — it affects taxes, estate planning and regulatory protections.</P>
-                    <Callout>Ireland has a tax treaty with the US allowing qualifying Irish funds to receive US dividends at 15% withholding tax — vs 30% for non-treaty investors.</Callout>
+                    <P>For international investors, where an ETF is registered matters - it affects taxes, estate planning and regulatory protections.</P>
+                    <Callout>Ireland has a tax treaty with the US allowing qualifying Irish funds to receive US dividends at 15% withholding tax - vs 30% for non-treaty investors.</Callout>
 
                     <ChartCard title="Dividend Withholding Tax Rate" subtitle="Ireland-domiciled ETFs benefit from the US-Ireland tax treaty">
                         <ResponsiveContainer width="100%" height={200}>
@@ -210,9 +210,9 @@ export default function ETFArticle(): JSX.Element {
                 </Section>
 
                 <Section title="5. Accumulating vs Distributing ETFs">
-                    <P><strong>Accumulating (Acc):</strong> Dividends are reinvested automatically — value grows internally. Examples: VWRA, CSPX, VUAA.</P>
+                    <P><strong>Accumulating (Acc):</strong> Dividends are reinvested automatically - value grows internally. Examples: VWRA, CSPX, VUAA.</P>
                     <P><strong>Distributing (Dist):</strong> Dividends are paid out periodically. Examples: VOO, VUSD, VWRD.</P>
-                    <P>For long-term wealth building, accumulating ETFs are convenient — no manual reinvestment needed. But accumulating ≠ tax-free. Tax treatment depends on your residency.</P>
+                    <P>For long-term wealth building, accumulating ETFs are convenient - no manual reinvestment needed. But accumulating ≠ tax-free. Tax treatment depends on your residency.</P>
                 </Section>
 
                 <Section title="6. VWRA: Investing in the Entire World">
@@ -251,7 +251,7 @@ export default function ETFArticle(): JSX.Element {
                 <Section title="8. Understanding Expense Ratios">
                     <P>Every ETF charges an annual Total Expense Ratio (TER). Small differences compound significantly over decades.</P>
 
-                    <ChartCard title="ETF Expense Ratios (TER)" subtitle="Lower is better — costs compound just like returns do">
+                    <ChartCard title="ETF Expense Ratios (TER)" subtitle="Lower is better - costs compound just like returns do">
                         <ResponsiveContainer width="100%" height={220}>
                             <BarChart data={terData} barSize={50}>
                                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -271,7 +271,7 @@ export default function ETFArticle(): JSX.Element {
                 <Section title="9. How Compounding Builds Wealth">
                     <P>Compounding is earning returns on your returns. Invest $500/month at an assumed 8% annual return and watch what happens:</P>
 
-                    <ChartCard title="$500/month at 8% Annual Return" subtitle="Hypothetical illustration — real markets fluctuate">
+                    <ChartCard title="$500/month at 8% Annual Return" subtitle="Hypothetical illustration - real markets fluctuate">
                         <ResponsiveContainer width="100%" height={280}>
                             <AreaChart data={compoundData}>
                                 <defs>
@@ -299,9 +299,9 @@ export default function ETFArticle(): JSX.Element {
                 </Section>
 
                 <Section title="10. Dollar-Cost Averaging in Action">
-                    <P>Investing a fixed amount every month means you buy more units when prices are low and fewer when prices are high — naturally averaging your cost over time.</P>
+                    <P>Investing a fixed amount every month means you buy more units when prices are low and fewer when prices are high - naturally averaging your cost over time.</P>
 
-                    <ChartCard title="Dollar-Cost Averaging — $500/month" subtitle="Lower prices = more units purchased automatically">
+                    <ChartCard title="Dollar-Cost Averaging - $500/month" subtitle="Lower prices = more units purchased automatically">
                         <ResponsiveContainer width="100%" height={240}>
                             <BarChart data={dollarCostData}>
                                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -319,12 +319,12 @@ export default function ETFArticle(): JSX.Element {
 
                 <Section title="11. How to Invest from Outside the United States">
                     <P>You don't need to live in the US to invest in its market. Platforms like Interactive Brokers (IBKR) give access to NYSE, NASDAQ, LSE and European exchanges. International investors can buy VWRA or CSPX through the London Stock Exchange.</P>
-                    <P>Always verify the fund's ISIN, exchange and share class before purchasing — tickers and currencies differ by exchange.</P>
+                    <P>Always verify the fund's ISIN, exchange and share class before purchasing - tickers and currencies differ by exchange.</P>
                 </Section>
 
                 <Section title="12. What About Dividends and Passive Income?">
                     <P>Most broad-market ETFs don't pay monthly dividends. Accumulating ETFs reinvest internally; distributing ones pay quarterly or semi-annually.</P>
-                    <P>On a $200,000 portfolio with a 2% yield: ~$4,000/year (~$333/month) gross. Not guaranteed — yields fluctuate and taxes apply.</P>
+                    <P>On a $200,000 portfolio with a 2% yield: ~$4,000/year (~$333/month) gross. Not guaranteed - yields fluctuate and taxes apply.</P>
                 </Section>
 
                 <Section title="13. Important Risks">
@@ -339,9 +339,9 @@ export default function ETFArticle(): JSX.Element {
 
                 <Section title="14. Books That Changed How I Think">
                     <Ul items={[
-                        <span><strong>John C. Bogle</strong> — The Little Book of Common Sense Investing</span>,
-                        <span><strong>JL Collins</strong> — The Simple Path to Wealth</span>,
-                        <span><strong>Bogleheads</strong> — <a href="https://bogleheads.org" target="_blank" rel="noopener noreferrer" style={{ color: '#00f' }}>bogleheads.org</a></span>,
+                        <span><strong>John C. Bogle</strong> - The Little Book of Common Sense Investing</span>,
+                        <span><strong>JL Collins</strong> - The Simple Path to Wealth</span>,
+                        <span><strong>Bogleheads</strong> - <a href="https://bogleheads.org" target="_blank" rel="noopener noreferrer" style={{ color: '#00f' }}>bogleheads.org</a></span>,
                     ]} />
                 </Section>
 

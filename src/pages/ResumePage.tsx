@@ -85,7 +85,7 @@ export default function ResumePage(): JSX.Element {
                     },
                 ].map(({ role, company, period, points }) => (
                     <div key={company} style={{ marginBottom: 16 }}>
-                        <strong>{role}</strong> — {company} <span style={{ color: '#888', fontSize: 13 }}>({period})</span>
+                        <strong>{role}</strong> - {company} <span style={{ color: '#888', fontSize: 13 }}>({period})</span>
                         <ul style={{ margin: '4px 0 0 20px' }}>
                             {points.map(p => <li key={p} style={{ fontSize: 14 }}>{p}</li>)}
                         </ul>
@@ -94,7 +94,7 @@ export default function ResumePage(): JSX.Element {
 
                 <h2>Education</h2>
                 <p>
-                    <strong>Bachelor of Engineering</strong> — University of Mumbai (2012–2016)<br />
+                    <strong>Bachelor of Engineering</strong> - University of Mumbai (2012–2016)<br />
                     🏅 Microsoft Certified: Azure Fundamentals
                 </p>
             </div>

@@ -82,14 +82,14 @@ export default function CalorieArticle(): JSX.Element {
                 </div>
 
                 <h1 style={{ fontSize: 24, lineHeight: 1.3, marginBottom: 8 }}>
-                    How I Lost 20kg — The Science Behind Calorie Deficit
+                    How I Lost 20kg - The Science Behind Calorie Deficit
                 </h1>
                 <p style={{ color: '#555', marginBottom: 16 }}>
                     No fad diets. No magic. Just understanding how energy balance actually works, tracking food honestly, and lifting heavy things consistently.
                 </p>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24, borderBottom: '1px solid #ccc', paddingBottom: 16 }}>
-                    <img src={`${process.env.PUBLIC_URL}/fit.jpeg`} alt="Zeeshan Shaikh"
+                    <img src={`${process.env.PUBLIC_URL}/fit.jpeg`} alt="Zeeshan Shaikh" className="bw"
                         style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover' }} />
                     <div>
                         <p style={{ margin: 0, fontWeight: 'bold', fontSize: 14 }}>Zeeshan Shaikh</p>
@@ -99,13 +99,13 @@ export default function CalorieArticle(): JSX.Element {
 
                 <Section title="Where It Started">
                     <P>A few years ago I was 98kg. I wasn't obese by clinical standards but I was overweight, tired, and had no idea why. I tried eating less for a week, felt miserable, gave up. I tried cutting carbs, lost 2kg, then gained it back. Nothing stuck.</P>
-                    <P>The problem wasn't willpower. The problem was I didn't understand the mechanism. Once I understood the actual science — energy balance — everything became simple. Not easy, but simple.</P>
+                    <P>The problem wasn't willpower. The problem was I didn't understand the mechanism. Once I understood the actual science - energy balance - everything became simple. Not easy, but simple.</P>
                     <Callout>The single most important insight: body weight is determined by the difference between calories consumed and calories burned. Everything else is detail.</Callout>
                 </Section>
 
                 <Section title="1. The Physics of Fat Loss">
                     <P>Fat tissue is stored energy. One kilogram of body fat contains roughly 7,700 kcal of stored energy. To lose 1kg of fat, you need to create a cumulative deficit of ~7,700 kcal.</P>
-                    <P>That means a daily deficit of 500 kcal leads to roughly 0.5kg of fat loss per week. This is not a diet tip — it's thermodynamics.</P>
+                    <P>That means a daily deficit of 500 kcal leads to roughly 0.5kg of fat loss per week. This is not a diet tip - it's thermodynamics.</P>
                     <Ul items={[
                         <span><strong>Calories in:</strong> everything you eat and drink.</span>,
                         <span><strong>Calories out:</strong> your basal metabolic rate + activity + thermic effect of food.</span>,
@@ -114,7 +114,7 @@ export default function CalorieArticle(): JSX.Element {
                 </Section>
 
                 <Section title="2. My Weight Loss Over 12 Months">
-                    <P>I went from 98kg to 78kg over roughly 12 months — an average deficit of about 500 kcal/day. I didn't crash diet. I didn't skip meals. I just tracked and stayed consistent.</P>
+                    <P>I went from 98kg to 78kg over roughly 12 months - an average deficit of about 500 kcal/day. I didn't crash diet. I didn't skip meals. I just tracked and stayed consistent.</P>
                     <ChartCard title="Weight Loss Journey (kg)" subtitle="Consistent 500 kcal/day deficit over 12 months">
                         <ResponsiveContainer width="100%" height={260}>
                             <LineChart data={weightData}>
@@ -129,8 +129,8 @@ export default function CalorieArticle(): JSX.Element {
                 </Section>
 
                 <Section title="3. Calculating Your TDEE">
-                    <P>TDEE — Total Daily Energy Expenditure — is how many calories your body burns in a day. It's calculated from your Basal Metabolic Rate (BMR) multiplied by an activity factor.</P>
-                    <P>My BMR at 98kg was roughly 1,900 kcal. As a moderately active person, my TDEE was ~2,945 kcal. I ate ~2,400 kcal/day — a ~500 kcal deficit.</P>
+                    <P>TDEE - Total Daily Energy Expenditure - is how many calories your body burns in a day. It's calculated from your Basal Metabolic Rate (BMR) multiplied by an activity factor.</P>
+                    <P>My BMR at 98kg was roughly 1,900 kcal. As a moderately active person, my TDEE was ~2,945 kcal. I ate ~2,400 kcal/day - a ~500 kcal deficit.</P>
                     <ChartCard title="TDEE by Activity Level" subtitle="Based on a BMR of ~1,900 kcal (90kg male)">
                         <ResponsiveContainer width="100%" height={220}>
                             <BarChart data={tdeeData} barSize={40}>
@@ -144,7 +144,7 @@ export default function CalorieArticle(): JSX.Element {
                     </ChartCard>
                 </Section>
 
-                <Section title="4. Macros — What I Actually Ate">
+                <Section title="4. Macros - What I Actually Ate">
                     <P>I didn't follow a specific diet. I tracked macros using an app (MyFitnessPal). My daily targets at ~2,100 kcal during active fat loss:</P>
                     <ChartCard title="Daily Macro Split (2,100 kcal target)" subtitle="High protein to preserve muscle during deficit">
                         <ResponsiveContainer width="100%" height={220}>
@@ -167,15 +167,15 @@ export default function CalorieArticle(): JSX.Element {
                 </Section>
 
                 <Section title="5. Why Protein Is Non-Negotiable">
-                    <P>When you eat in a calorie deficit, your body can break down both fat and muscle for energy. High protein intake signals the body to preserve muscle. This is why crash diets make you look "skinny fat" — you lose muscle along with fat.</P>
+                    <P>When you eat in a calorie deficit, your body can break down both fat and muscle for energy. High protein intake signals the body to preserve muscle. This is why crash diets make you look "skinny fat" - you lose muscle along with fat.</P>
                     <P>I aimed for 2g of protein per kg of bodyweight. At 90kg that's 180g/day. It sounds like a lot. It becomes normal quickly.</P>
-                    <Callout>Protein also has the highest thermic effect of food — your body burns ~25–30% of protein calories just digesting it. It keeps you full longer too.</Callout>
+                    <Callout>Protein also has the highest thermic effect of food - your body burns ~25–30% of protein calories just digesting it. It keeps you full longer too.</Callout>
                 </Section>
 
-                <Section title="6. Powerlifting — Why I Started Lifting Heavy">
-                    <P>I started lifting about 3 months into my fat loss. Not to burn calories — cardio is inefficient for fat loss compared to diet. I lifted to preserve and build muscle, which raises your BMR and makes the body look better at any weight.</P>
-                    <P>I focused on the three compound lifts: squat, bench press, deadlift. Progressive overload — adding weight or reps each week — is the only thing that matters.</P>
-                    <ChartCard title="Strength Progress Over 12 Months (kg)" subtitle="Progressive overload — consistent small increases every week">
+                <Section title="6. Powerlifting - Why I Started Lifting Heavy">
+                    <P>I started lifting about 3 months into my fat loss. Not to burn calories - cardio is inefficient for fat loss compared to diet. I lifted to preserve and build muscle, which raises your BMR and makes the body look better at any weight.</P>
+                    <P>I focused on the three compound lifts: squat, bench press, deadlift. Progressive overload - adding weight or reps each week - is the only thing that matters.</P>
+                    <ChartCard title="Strength Progress Over 12 Months (kg)" subtitle="Progressive overload - consistent small increases every week">
                         <ResponsiveContainer width="100%" height={260}>
                             <LineChart data={liftData}>
                                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -191,12 +191,12 @@ export default function CalorieArticle(): JSX.Element {
                     </ChartCard>
                 </Section>
 
-                <Section title="7. What I Ate — Practical Food Choices">
+                <Section title="7. What I Ate - Practical Food Choices">
                     <P>I didn't eat diet food. I ate normal food in measured quantities. The key was learning the calorie density of common foods.</P>
                     <Ul items={[
                         <span><strong>High volume, low calorie:</strong> Vegetables, salad, fruit, Greek yoghurt, egg whites.</span>,
                         <span><strong>Moderate:</strong> Rice, oats, whole eggs, chicken breast, fish.</span>,
-                        <span><strong>Eat less of:</strong> Oils, nuts, cheese, bread, processed snacks — calorie dense, easy to overeat.</span>,
+                        <span><strong>Eat less of:</strong> Oils, nuts, cheese, bread, processed snacks - calorie dense, easy to overeat.</span>,
                         <span><strong>Alcohol:</strong> 7 kcal/gram. Empty calories with no satiety. I cut it almost entirely.</span>,
                     ]} />
                     <Callout>I didn't ban any food. I just tracked everything. Awareness alone changes behaviour.</Callout>
@@ -217,7 +217,7 @@ export default function CalorieArticle(): JSX.Element {
                     <Callout>You don't need motivation. You need a system. Motivation is unreliable. A system runs even when you don't feel like it.</Callout>
                 </Section>
 
-                <Section title="10. Maintenance — Keeping It Off">
+                <Section title="10. Maintenance - Keeping It Off">
                     <P>Losing weight is the easy part. Keeping it off requires building habits that become automatic. I now eat intuitively most of the time because years of tracking taught me portion sizes. I still lift 4x/week. I still weigh myself weekly.</P>
                     <P>The goal was never to be on a diet forever. The goal was to understand my body well enough that I don't need to think about it constantly.</P>
                 </Section>

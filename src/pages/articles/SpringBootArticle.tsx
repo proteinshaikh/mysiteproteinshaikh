@@ -87,14 +87,14 @@ export default function SpringBootArticle(): JSX.Element {
                 </div>
 
                 <h1 style={{ fontSize: 24, lineHeight: 1.3, marginBottom: 8 }}>
-                    Spring Boot Internals — What Happens When You Hit Run
+                    Spring Boot Internals - What Happens When You Hit Run
                 </h1>
                 <p style={{ color: '#555', marginBottom: 16 }}>
                     A deep dive into auto-configuration, the application context, bean lifecycle and how Spring Boot actually wires everything together under the hood.
                 </p>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24, borderBottom: '1px solid #ccc', paddingBottom: 16 }}>
-                    <img src={`${process.env.PUBLIC_URL}/fit.jpeg`} alt="Zeeshan Shaikh"
+                    <img src={`${process.env.PUBLIC_URL}/fit.jpeg`} alt="Zeeshan Shaikh" className="bw"
                         style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover' }} />
                     <div>
                         <p style={{ margin: 0, fontWeight: 'bold', fontSize: 14 }}>Zeeshan Shaikh</p>
@@ -103,12 +103,12 @@ export default function SpringBootArticle(): JSX.Element {
                 </div>
 
                 <Section title="Why This Matters">
-                    <P>Most Spring Boot developers can build a REST API. Fewer understand what happens between typing <code>mvn spring-boot:run</code> and the first request being served. That gap matters when things go wrong — slow startup, bean conflicts, auto-configuration surprises, memory issues.</P>
+                    <P>Most Spring Boot developers can build a REST API. Fewer understand what happens between typing <code>mvn spring-boot:run</code> and the first request being served. That gap matters when things go wrong - slow startup, bean conflicts, auto-configuration surprises, memory issues.</P>
                     <P>I've been writing Spring Boot since 2016. Understanding the internals has saved me hours of debugging and helped me write better, more intentional code.</P>
                     <Callout>Spring Boot is not magic. It's a very well-designed set of conventions and conditional configurations. Once you see the mechanism, the "magic" becomes predictable.</Callout>
                 </Section>
 
-                <Section title="1. The Entry Point — main()">
+                <Section title="1. The Entry Point - main()">
                     <P>Every Spring Boot application starts with a single line:</P>
                     <Code>{`@SpringBootApplication
 public class MyApp {
@@ -116,7 +116,7 @@ public class MyApp {
         SpringApplication.run(MyApp.class, args);
     }
 }`}</Code>
-                    <P><code>@SpringBootApplication</code> is a composed annotation — it combines three annotations:</P>
+                    <P><code>@SpringBootApplication</code> is a composed annotation - it combines three annotations:</P>
                     <Ul items={[
                         <span><strong>@Configuration:</strong> This class is a source of bean definitions.</span>,
                         <span><strong>@EnableAutoConfiguration:</strong> Enable Spring Boot's auto-configuration mechanism.</span>,
@@ -126,7 +126,7 @@ public class MyApp {
                 </Section>
 
                 <Section title="2. Startup Phases and Timing">
-                    <P>Spring Boot startup goes through several distinct phases. Understanding which phase is slow helps you optimise startup time — important in containerised environments where instances start and stop frequently.</P>
+                    <P>Spring Boot startup goes through several distinct phases. Understanding which phase is slow helps you optimise startup time - important in containerised environments where instances start and stop frequently.</P>
                     <ChartCard title="Approximate Startup Time by Phase (ms)" subtitle="Typical Spring Boot app with JPA, Kafka, and Web MVC">
                         <ResponsiveContainer width="100%" height={220}>
                             <BarChart data={startupPhaseData} barSize={40} layout="vertical">
@@ -140,7 +140,7 @@ public class MyApp {
                     </ChartCard>
                 </Section>
 
-                <Section title="3. The ApplicationContext — The Heart of Spring">
+                <Section title="3. The ApplicationContext - The Heart of Spring">
                     <P>The ApplicationContext is Spring's IoC (Inversion of Control) container. It's responsible for creating, wiring, and managing the lifecycle of all beans in your application.</P>
                     <P>When Spring Boot starts, it creates an ApplicationContext (specifically a <code>AnnotationConfigServletWebServerApplicationContext</code> for web apps). This context:</P>
                     <Ul items={[
@@ -152,7 +152,7 @@ public class MyApp {
                     ]} />
                 </Section>
 
-                <Section title="4. Auto-Configuration — The Core of Spring Boot">
+                <Section title="4. Auto-Configuration - The Core of Spring Boot">
                     <P>This is what makes Spring Boot "Boot". Auto-configuration automatically configures your application based on what's on the classpath and what beans you've already defined.</P>
                     <P>It works through <code>@Conditional</code> annotations. Each auto-configuration class only activates if certain conditions are met:</P>
                     <Code>{`@Configuration
@@ -165,7 +165,7 @@ public class DataSourceAutoConfiguration {
     }
 }`}</Code>
                     <P>Spring Boot ships with ~150 auto-configuration classes. Here's which ones activate in a typical app:</P>
-                    <ChartCard title="Auto-Configuration — Triggered vs Skipped" subtitle="Each auto-config checks conditions before activating">
+                    <ChartCard title="Auto-Configuration - Triggered vs Skipped" subtitle="Each auto-config checks conditions before activating">
                         <ResponsiveContainer width="100%" height={220}>
                             <BarChart data={autoConfigData} barSize={20} layout="vertical">
                                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -176,7 +176,7 @@ public class DataSourceAutoConfiguration {
                             </BarChart>
                         </ResponsiveContainer>
                     </ChartCard>
-                    <Callout>Run your app with <code>--debug</code> flag to see a full auto-configuration report — which configs activated and why, and which were skipped and why.</Callout>
+                    <Callout>Run your app with <code>--debug</code> flag to see a full auto-configuration report - which configs activated and why, and which were skipped and why.</Callout>
                 </Section>
 
                 <Section title="5. Bean Lifecycle">
@@ -193,28 +193,28 @@ public class PaymentService {
 
     private final PaymentGateway gateway;
 
-    // Constructor injection — preferred over @Autowired on field
+    // Constructor injection - preferred over @Autowired on field
     public PaymentService(PaymentGateway gateway) {
         this.gateway = gateway;
     }
 
     @PostConstruct
     public void init() {
-        // runs after injection — good for validation or warm-up
+        // runs after injection - good for validation or warm-up
         gateway.healthCheck();
     }
 
     @PreDestroy
     public void cleanup() {
-        // runs before shutdown — close connections, flush buffers
+        // runs before shutdown - close connections, flush buffers
         gateway.close();
     }
 }`}</Code>
                 </Section>
 
                 <Section title="6. Bean Scopes">
-                    <P>By default, all Spring beans are singletons — one instance per ApplicationContext, shared across all requests. This is usually what you want for stateless services.</P>
-                    <ChartCard title="Bean Scope — Instances Created per Application Lifecycle" subtitle="Singleton = 1 instance. Prototype = new instance every time.">
+                    <P>By default, all Spring beans are singletons - one instance per ApplicationContext, shared across all requests. This is usually what you want for stateless services.</P>
+                    <ChartCard title="Bean Scope - Instances Created per Application Lifecycle" subtitle="Singleton = 1 instance. Prototype = new instance every time.">
                         <ResponsiveContainer width="100%" height={200}>
                             <BarChart data={beanScopeData} barSize={40}>
                                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -228,20 +228,20 @@ public class PaymentService {
                     <Callout>Never store mutable state in a singleton bean. It's shared across all threads. Use request-scoped beans or local variables for per-request state.</Callout>
                 </Section>
 
-                <Section title="7. Dependency Injection — Constructor vs Field">
+                <Section title="7. Dependency Injection - Constructor vs Field">
                     <P>Spring supports three types of injection. Constructor injection is the recommended approach:</P>
                     <Table
                         headers={['Type', 'Example', 'Verdict']}
                         rows={[
-                            ['Constructor', '@Autowired on constructor (or implicit with single constructor)', 'Recommended — immutable, testable'],
+                            ['Constructor', '@Autowired on constructor (or implicit with single constructor)', 'Recommended - immutable, testable'],
                             ['Setter',      '@Autowired on setter method',                                    'Use for optional dependencies'],
-                            ['Field',       '@Autowired on field directly',                                   'Avoid — hides dependencies, hard to test'],
+                            ['Field',       '@Autowired on field directly',                                   'Avoid - hides dependencies, hard to test'],
                         ]}
                     />
-                    <P>Constructor injection makes dependencies explicit and allows the class to be instantiated without Spring — making unit tests simple.</P>
+                    <P>Constructor injection makes dependencies explicit and allows the class to be instantiated without Spring - making unit tests simple.</P>
                 </Section>
 
-                <Section title="8. application.properties — Externalised Configuration">
+                <Section title="8. application.properties - Externalised Configuration">
                     <P>Spring Boot reads configuration from <code>application.properties</code> (or <code>application.yml</code>) and binds values to beans using <code>@Value</code> or <code>@ConfigurationProperties</code>.</P>
                     <Code>{`# application.properties
 server.port=8080
@@ -261,7 +261,7 @@ public class PaymentConfig {
                 <Section title="9. The Embedded Web Server">
                     <P>Spring Boot embeds Tomcat (default), Jetty, or Undertow directly in the JAR. There's no separate server to install or configure. The JAR is the application.</P>
                     <P>When the context starts, Spring Boot's <code>TomcatServletWebServerFactory</code> creates and starts an embedded Tomcat instance, registers the <code>DispatcherServlet</code>, and begins accepting HTTP requests.</P>
-                    <P>This is why you can run a Spring Boot app with <code>java -jar myapp.jar</code> — everything is self-contained.</P>
+                    <P>This is why you can run a Spring Boot app with <code>java -jar myapp.jar</code> - everything is self-contained.</P>
                 </Section>
 
                 <Section title="10. Common Pitfalls">
@@ -274,17 +274,17 @@ public class PaymentConfig {
                     ]} />
                 </Section>
 
-                <Section title="11. Actuator — Production Visibility">
+                <Section title="11. Actuator - Production Visibility">
                     <P>Spring Boot Actuator exposes endpoints for monitoring and managing your application in production. Add <code>spring-boot-starter-actuator</code> to your dependencies and you get:</P>
                     <Table
                         headers={['Endpoint', 'What it shows']}
                         rows={[
-                            ['/actuator/health',   'Application health status — DB, Kafka, disk'],
+                            ['/actuator/health',   'Application health status - DB, Kafka, disk'],
                             ['/actuator/metrics',  'JVM memory, GC, thread counts, HTTP request stats'],
                             ['/actuator/beans',    'All beans in the ApplicationContext'],
                             ['/actuator/env',      'All configuration properties and their sources'],
                             ['/actuator/loggers',  'Change log levels at runtime without restart'],
-                            ['/actuator/threaddump','Current thread state — useful for diagnosing deadlocks'],
+                            ['/actuator/threaddump','Current thread state - useful for diagnosing deadlocks'],
                         ]}
                     />
                     <Callout>Secure your Actuator endpoints in production. Exposing <code>/actuator/env</code> publicly can leak credentials. Use Spring Security to restrict access.</Callout>
@@ -293,7 +293,7 @@ public class PaymentConfig {
                 <div style={{ border: '1px solid #ccc', padding: 16, marginBottom: 24 }}>
                     <h2 style={{ marginTop: 0 }}>Conclusion</h2>
                     <P>Spring Boot's "magic" is a well-engineered set of conventions. Auto-configuration activates based on conditions. The ApplicationContext manages bean lifecycle. The embedded server makes deployment simple.</P>
-                    <p style={{ fontWeight: 'bold' }}>Understanding the internals makes you a better Spring developer — not because you'll rewrite the framework, but because you'll know exactly what it's doing and why.</p>
+                    <p style={{ fontWeight: 'bold' }}>Understanding the internals makes you a better Spring developer - not because you'll rewrite the framework, but because you'll know exactly what it's doing and why.</p>
                 </div>
 
                 <p style={{ fontSize: 12, color: '#888', borderTop: '1px solid #ccc', paddingTop: 12, fontStyle: 'italic' }}>

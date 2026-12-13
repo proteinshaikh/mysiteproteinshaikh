@@ -78,7 +78,7 @@ export default function LoginDialog({ isOpen, onClose, onRegister, onForgot }: P
                             <p className="text-sm text-gray-400 mt-0.5">to send a message or access your account</p>
                         </div>
 
-                        {/* Google — primary */}
+                        {/* Google - primary */}
                         <motion.button
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}

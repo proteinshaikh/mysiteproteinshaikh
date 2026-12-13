@@ -13,7 +13,7 @@ const books: Book[] = [
     {
         title: 'The Origin of Species',
         author: 'Charles Darwin',
-        summary: 'Darwin lays out the theory of evolution by natural selection — one of the most consequential ideas in human history.',
+        summary: 'Darwin lays out the theory of evolution by natural selection - one of the most consequential ideas in human history.',
         reason: 'The foundation of modern biology. Reading the original is humbling.',
         status: 'reading',
         cover: '🦎',
@@ -23,7 +23,7 @@ const books: Book[] = [
         title: 'Outgrowing God',
         author: 'Richard Dawkins',
         summary: 'A gentle but rigorous case for thinking beyond religion, written for a new generation of curious minds.',
-        reason: 'Dawkins at his most accessible — great starting point for rational thinking.',
+        reason: 'Dawkins at his most accessible - great starting point for rational thinking.',
         status: 'read',
         cover: '🌱',
         category: 'Science & Philosophy',
@@ -40,7 +40,7 @@ const books: Book[] = [
     {
         title: 'The Greatest Show on Earth',
         author: 'Richard Dawkins',
-        summary: 'A comprehensive tour of the evidence for evolution — fossils, genetics, geography, and more.',
+        summary: 'A comprehensive tour of the evidence for evolution - fossils, genetics, geography, and more.',
         reason: 'The best single-volume case for evolution ever written.',
         status: 'read',
         cover: '🌍',
@@ -49,7 +49,7 @@ const books: Book[] = [
     {
         title: 'An Appetite for Wonder',
         author: 'Richard Dawkins',
-        summary: 'The first volume of Dawkins\' memoir — his childhood, education, and the making of a scientific mind.',
+        summary: 'The first volume of Dawkins\' memoir - his childhood, education, and the making of a scientific mind.',
         reason: 'Beautifully written. Shows how curiosity becomes a way of life.',
         status: 'read',
         cover: '✨',
@@ -58,7 +58,7 @@ const books: Book[] = [
     {
         title: 'Brief Candle in the Dark',
         author: 'Richard Dawkins',
-        summary: 'The second memoir — his years at Oxford, writing The Selfish Gene, and life as a public intellectual.',
+        summary: 'The second memoir - his years at Oxford, writing The Selfish Gene, and life as a public intellectual.',
         reason: 'A rare look at how big ideas are born.',
         status: 'read',
         cover: '🕯️',
@@ -68,7 +68,7 @@ const books: Book[] = [
         title: 'God Is Not Great',
         author: 'Christopher Hitchens',
         summary: 'Hitchens makes a sharp, witty, and unsparing case against religion across cultures and centuries.',
-        reason: 'Hitchens writes like no one else — every sentence lands.',
+        reason: 'Hitchens writes like no one else - every sentence lands.',
         status: 'read',
         cover: '✒️',
         category: 'Science & Philosophy',
@@ -76,7 +76,7 @@ const books: Book[] = [
     {
         title: 'Cosmos',
         author: 'Carl Sagan',
-        summary: 'A journey through the universe — from the Big Bang to the human brain — told with poetry and precision.',
+        summary: 'A journey through the universe - from the Big Bang to the human brain - told with poetry and precision.',
         reason: 'No book has made me feel smaller and more alive at the same time.',
         status: 'read',
         cover: '🌌',
@@ -94,7 +94,7 @@ const books: Book[] = [
     {
         title: 'Why I Am Not a Muslim',
         author: 'Ibn Warraq',
-        summary: 'A critical examination of Islam from a former Muslim — historical, theological, and philosophical.',
+        summary: 'A critical examination of Islam from a former Muslim - historical, theological, and philosophical.',
         reason: 'Brave and thorough. Important for anyone thinking seriously about religion and identity.',
         status: 'read',
         cover: '📖',
@@ -104,7 +104,7 @@ const books: Book[] = [
         title: 'The God Delusion',
         author: 'Richard Dawkins',
         summary: 'Dawkins argues against the existence of God, critiquing religion through science and reason.',
-        reason: 'Provocative and thought-provoking — invites you to question faith with a scientific lens.',
+        reason: 'Provocative and thought-provoking - invites you to question faith with a scientific lens.',
         status: 'read',
         cover: '🔬',
         category: 'Science & Philosophy',
@@ -114,7 +114,7 @@ const books: Book[] = [
     {
         title: 'Guns, Germs, and Steel',
         author: 'Jared Diamond',
-        summary: 'Why did some civilisations conquer others? Diamond traces it back to geography, biology, and luck — not race.',
+        summary: 'Why did some civilisations conquer others? Diamond traces it back to geography, biology, and luck - not race.',
         reason: 'Reframes all of human history in one book.',
         status: 'read',
         cover: '⚔️',
@@ -132,7 +132,7 @@ const books: Book[] = [
     {
         title: 'Aurangzeb',
         author: 'Audrey Truschke',
-        summary: 'A revisionist look at the Mughal emperor Aurangzeb — separating myth from the historical record.',
+        summary: 'A revisionist look at the Mughal emperor Aurangzeb - separating myth from the historical record.',
         reason: 'Challenges everything you think you know about one of history\'s most controversial rulers.',
         status: 'read',
         cover: '🏰',
@@ -141,7 +141,7 @@ const books: Book[] = [
     {
         title: 'Student World Atlas',
         author: 'National Geographic',
-        summary: 'A detailed atlas of the world — geography, populations, climate, and political boundaries.',
+        summary: 'A detailed atlas of the world - geography, populations, climate, and political boundaries.',
         reason: 'I\'ve always been obsessed with maps. Geography is the original data visualisation.',
         status: 'read',
         cover: '🗺️',
@@ -152,7 +152,7 @@ const books: Book[] = [
     {
         title: 'The Wealth of Nations',
         author: 'Adam Smith',
-        summary: 'The founding text of modern economics — division of labour, free markets, and the invisible hand.',
+        summary: 'The founding text of modern economics - division of labour, free markets, and the invisible hand.',
         reason: 'You can\'t understand capitalism without reading where it started.',
         status: 'read',
         cover: '🏛️',
@@ -161,7 +161,7 @@ const books: Book[] = [
     {
         title: 'Principles',
         author: 'Ray Dalio',
-        summary: 'Dalio shares the life and work principles that built Bridgewater — the world\'s largest hedge fund.',
+        summary: 'Dalio shares the life and work principles that built Bridgewater - the world\'s largest hedge fund.',
         reason: 'Radical transparency and systematic thinking applied to everything.',
         status: 'read',
         cover: '📐',
@@ -170,7 +170,7 @@ const books: Book[] = [
     {
         title: 'The Psychology of Money',
         author: 'Morgan Housel',
-        summary: 'Timeless lessons on wealth, greed, and happiness — how people think about money and why behaviour matters more than knowledge.',
+        summary: 'Timeless lessons on wealth, greed, and happiness - how people think about money and why behaviour matters more than knowledge.',
         reason: 'Reshapes how you think about financial decisions and long-term wealth building.',
         status: 'reading',
         cover: '💰',
@@ -179,7 +179,7 @@ const books: Book[] = [
     {
         title: "Poor Charlie's Almanack",
         author: 'Peter D. Kaufman',
-        summary: "A collection of Charlie Munger's wisdom — his multidisciplinary approach to investing, decision-making, and life.",
+        summary: "A collection of Charlie Munger's wisdom - his multidisciplinary approach to investing, decision-making, and life.",
         reason: "Munger's mental models are invaluable for smarter decisions in investing and beyond.",
         status: 'read',
         cover: '🧮',
@@ -208,7 +208,7 @@ const books: Book[] = [
     {
         title: 'Power Play',
         author: 'Tim Higgins',
-        summary: "Chronicles Tesla's rise — Elon Musk's vision, the company's near-death moments, and its eventual triumph.",
+        summary: "Chronicles Tesla's rise - Elon Musk's vision, the company's near-death moments, and its eventual triumph.",
         reason: 'Perfect for tech and entrepreneurship enthusiasts. An inside look at a revolutionary company.',
         status: 'read',
         cover: '⚡',
@@ -237,7 +237,7 @@ const books: Book[] = [
     {
         title: 'Metamorphosis',
         author: 'Franz Kafka',
-        summary: "Kafka's surreal novella follows Gregor Samsa, who wakes up as a monstrous insect — alienation, identity, and family told through the absurd.",
+        summary: "Kafka's surreal novella follows Gregor Samsa, who wakes up as a monstrous insect - alienation, identity, and family told through the absurd.",
         reason: 'A timeless literary masterpiece that provokes reflection on human existence.',
         status: 'read',
         cover: '🪲',
