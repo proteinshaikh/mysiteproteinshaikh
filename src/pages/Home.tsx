@@ -26,8 +26,7 @@ export default function Home(): JSX.Element {
                     />
                     <div className="home-hero-text">
                         <h1>Zeeshan Shaikh</h1>
-                        <p>Senior Software Developer · Powerlifter · Investor</p>
-                        <p style={{ color: '#555' }}>Dubai, UAE</p>
+                        <p>software engineer.</p>
                     </div>
                 </div>
                 <hr style={{ marginBottom: 20 }} />
