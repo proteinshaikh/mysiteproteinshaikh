@@ -9,24 +9,6 @@ const ARTICLES = [
         readTime: '15 min read',
         to: '/articles/etf-investing',
     },
-    {
-        title: "Warren Buffett's Mental Models - What I Actually Apply",
-        tag: 'Investing',
-        readTime: '13 min read',
-        to: '/articles/buffett-mental-models',
-    },
-    {
-        title: 'Microservices in Production - Lessons from Banking',
-        tag: 'Engineering',
-        readTime: '14 min read',
-        to: '/articles/microservices',
-    },
-    {
-        title: 'Spring Boot Internals - What Happens When You Hit Run',
-        tag: 'Engineering',
-        readTime: '16 min read',
-        to: '/articles/spring-boot-internals',
-    },
 ];
 
 export default function LearningsPage(): JSX.Element {

@@ -98,7 +98,7 @@ export default function MicroservicesArticle(): JSX.Element {
                         style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover' }} />
                     <div>
                         <p style={{ margin: 0, fontWeight: 'bold', fontSize: 14 }}>Zeeshan Shaikh</p>
-                        <p style={{ margin: 0, fontSize: 12, color: '#888' }}>Developer · Lifter · Investor</p>
+                        <p style={{ margin: 0, fontSize: 12, color: '#888' }}>curious</p>
                     </div>
                 </div>
 

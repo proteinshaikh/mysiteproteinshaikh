@@ -40,8 +40,7 @@ export default function Home(): JSX.Element {
                     <img src={`${process.env.PUBLIC_URL}/fit.jpeg`} alt="Zeeshan Shaikh" className="bw" />
                     <div className="home-hero-text">
                         <h1>Zeeshan Shaikh</h1>
-                        <p>software engineer · curious</p>
-                        <p style={{ color: '#555' }}>🇦🇪 Dubai, UAE</p>
+                        <p>curious</p>
                     </div>
                 </div>
 

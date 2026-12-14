@@ -11,9 +11,6 @@ import BooksPage from './pages/BooksPage';
 import ContactPage from './pages/ContactPage';
 
 import ETFArticle from './pages/articles/ETFArticle';
-import MicroservicesArticle from './pages/articles/MicroservicesArticle';
-import BuffettArticle from './pages/articles/BuffettArticle';
-import SpringBootArticle from './pages/articles/SpringBootArticle';
 
 function App(): JSX.Element {
     return (
@@ -31,10 +28,7 @@ function App(): JSX.Element {
                 <Route path="/learnings"    element={<LearningsPage />} />
                 <Route path="/books"        element={<BooksPage />} />
                 <Route path="/contact"      element={<ContactPage />} />
-                <Route path="/articles/etf-investing"         element={<ETFArticle />} />
-                <Route path="/articles/microservices"         element={<MicroservicesArticle />} />
-                <Route path="/articles/buffett-mental-models" element={<BuffettArticle />} />
-                <Route path="/articles/spring-boot-internals" element={<SpringBootArticle />} />
+                <Route path="/articles/etf-investing" element={<ETFArticle />} />
             </Routes>
             <Footer />
         </>
