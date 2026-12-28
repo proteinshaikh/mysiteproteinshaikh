@@ -162,6 +162,7 @@ tbody th { white-space: nowrap; font-weight: 600; }
 .site-footer { background: var(--green); color: #fff; padding: 48px 0; }
 .footer-mail { color: var(--yellow); font: 700 clamp(19px, 4vw, 40px)/1.2 var(--display); overflow-wrap: anywhere; }
 .site-footer p { margin: 12px 0 0; }
+.site-footer p a { color: inherit; }
 
 @media (max-width: 760px) {
     .wrap, .page { padding-left: 16px; padding-right: 16px; }
