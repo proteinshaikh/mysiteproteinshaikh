@@ -1,16 +1,14 @@
 import React, { JSX } from 'react';
 import { Helmet } from 'react-helmet';
+import { Link } from 'react-router-dom';
+import PageHeader from '../components/PageHeader';
 
 export default function CoverLetterPage(): JSX.Element {
     return (
         <>
             <Helmet><title>Cover Letter · Zeeshan Shaikh</title></Helmet>
+            <PageHeader title="Cover Letter">Zeeshan Shaikh · Dubai, UAE · <a href="mailto:ershaikhzeeshan@gmail.com">ershaikhzeeshan@gmail.com</a></PageHeader>
             <div className="page">
-                <h1>Cover Letter</h1>
-                <p style={{ color: '#555' }}>Zeeshan Shaikh · Dubai, UAE · <a href="mailto:ershaikhzeeshan@gmail.com">ershaikhzeeshan@gmail.com</a></p>
-
-                <hr />
-
                 <p>Dear Hiring Manager,</p>
 
                 <p>
@@ -41,7 +39,7 @@ export default function CoverLetterPage(): JSX.Element {
 
                 <p>
                     I would welcome the opportunity to speak further. Please find my CV attached or available
-                    at <a href="/cv">proteinshaikh.com/cv</a>.
+                    at <Link to="/cv">proteinshaikh.com/cv</Link>.
                 </p>
 
                 <p>

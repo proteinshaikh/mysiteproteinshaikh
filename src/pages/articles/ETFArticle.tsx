@@ -21,7 +21,7 @@ function Table({ headers, rows }: { headers: string[]; rows: string[][] }) {
         <div className="table-scroll" style={{ margin: '12px 0' }}>
             <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: 14 }}>
                 <thead>
-                    <tr style={{ background: '#f0f4ff' }}>
+                    <tr style={{ background: '#f3edf0' }}>
                         {headers.map(h => (
                             <th key={h} style={{ textAlign: 'left', padding: '6px 10px', border: '1px solid #ccc' }}>{h}</th>
                         ))}
@@ -55,7 +55,7 @@ function Ul({ items }: { items: React.ReactNode[] }) {
 
 function Callout({ children }: { children: React.ReactNode }) {
     return (
-        <div style={{ borderLeft: '4px solid #1d4ed8', background: '#eff6ff', padding: '10px 16px', margin: '12px 0', fontSize: 14, lineHeight: 1.7 }}>
+        <div style={{ background: '#f3edf0', borderRadius: 8, padding: '10px 16px', margin: '12px 0', fontSize: 14, lineHeight: 1.7 }}>
             {children}
         </div>
     );
@@ -65,7 +65,7 @@ function ChartCard({ title, subtitle, children }: { title: string; subtitle?: st
     return (
         <div style={{ border: '1px solid #ccc', padding: 16, margin: '16px 0' }}>
             <p style={{ fontWeight: 'bold', marginBottom: 2 }}>{title}</p>
-            {subtitle && <p style={{ fontSize: 12, color: '#888', marginBottom: 12 }}>{subtitle}</p>}
+            {subtitle && <p style={{ fontSize: 12, color: '#55665f', marginBottom: 12 }}>{subtitle}</p>}
             {children}
         </div>
     );
@@ -83,24 +83,24 @@ const compoundData = [
 ];
 
 const terData = [
-    { name: 'VOO',  ter: 0.03, fill: '#1d4ed8' },
-    { name: 'VUAA', ter: 0.07, fill: '#3b82f6' },
-    { name: 'CSPX', ter: 0.07, fill: '#60a5fa' },
-    { name: 'VWRA', ter: 0.19, fill: '#ef4444' },
+    { name: 'VOO',  ter: 0.03, fill: '#004f46' },
+    { name: 'VUAA', ter: 0.07, fill: '#fcb315' },
+    { name: 'CSPX', ter: 0.07, fill: '#c0a9b3' },
+    { name: 'VWRA', ter: 0.19, fill: '#a62c37' },
 ];
 
 const vwraAllocation = [
-    { name: 'United States', value: 63, color: '#1d4ed8' },
-    { name: 'Japan',         value: 6,  color: '#3b82f6' },
-    { name: 'UK',            value: 4,  color: '#60a5fa' },
-    { name: 'China',         value: 3,  color: '#ef4444' },
-    { name: 'France',        value: 3,  color: '#f87171' },
+    { name: 'United States', value: 63, color: '#004f46' },
+    { name: 'Japan',         value: 6,  color: '#fcb315' },
+    { name: 'UK',            value: 4,  color: '#c0a9b3' },
+    { name: 'China',         value: 3,  color: '#a62c37' },
+    { name: 'France',        value: 3,  color: '#6f9a94' },
     { name: 'Other',         value: 21, color: '#d1d5db' },
 ];
 
 const withholdingData = [
-    { label: 'Ireland-domiciled (treaty)', rate: 15, fill: '#1d4ed8' },
-    { label: 'Non-treaty investors',       rate: 30, fill: '#ef4444' },
+    { label: 'Ireland-domiciled (treaty)', rate: 15, fill: '#004f46' },
+    { label: 'Non-treaty investors',       rate: 30, fill: '#a62c37' },
 ];
 
 const dollarCostData = [
@@ -122,14 +122,14 @@ export default function ETFArticle(): JSX.Element {
 
             <div className="page">
 
-                <Link to="/learnings" style={{ color: '#00f', fontSize: 14 }}>← Back to Learnings</Link>
+                <Link to="/learnings" style={{ color: 'var(--link)', fontSize: 14 }}>← Back to Writings</Link>
 
                 <div style={{ margin: '16px 0 4px' }}>
-                    <span style={{ fontSize: 12, background: '#dbeafe', color: '#1d4ed8', padding: '2px 8px', marginRight: 8 }}>Investing</span>
-                    <span style={{ fontSize: 12, color: '#888' }}>15 min read</span>
+                    <span style={{ fontSize: 12, background: '#a62c37', color: '#fff', padding: '2px 8px', marginRight: 8 }}>Investing</span>
+                    <span style={{ fontSize: 12, color: '#55665f' }}>15 min read</span>
                 </div>
 
-                <h1 style={{ fontSize: 24, lineHeight: 1.3, marginBottom: 8 }}>
+                <h1 style={{ lineHeight: 1.1, marginBottom: 8 }}>
                     ETF Investing: A Beginner's Guide to Building Wealth Through the Stock Market
                 </h1>
                 <p style={{ color: '#555', marginBottom: 16 }}>
@@ -139,13 +139,13 @@ export default function ETFArticle(): JSX.Element {
                 {/* Author */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24, borderBottom: '1px solid #ccc', paddingBottom: 16 }}>
                     <img
-                        src={`${process.env.PUBLIC_URL}/fit.jpeg`}
-                        alt="Zeeshan Shaikh" className="bw"
+                        src={`${process.env.PUBLIC_URL}/portrait.jpg`}
+                        alt="Zeeshan Shaikh"
                         style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover' }}
                     />
                     <div>
                         <p style={{ margin: 0, fontWeight: 'bold', fontSize: 14 }}>Zeeshan Shaikh</p>
-                        <p style={{ margin: 0, fontSize: 12, color: '#888' }}>curious</p>
+                        <p style={{ margin: 0, fontSize: 12, color: '#55665f' }}>curious</p>
                     </div>
                 </div>
 
@@ -226,7 +226,7 @@ export default function ETFArticle(): JSX.Element {
                                     {vwraAllocation.map((d, i) => <Cell key={i} fill={d.color} />)}
                                 </Pie>
                                 <Tooltip formatter={(v) => `${Number(v)}%`} />
-                                <Legend iconType="circle" iconSize={10} wrapperStyle={{ fontSize: 12 }} />
+                                <Legend formatter={(name) => <span style={{ color: "var(--ink)" }}>{name}</span>} iconType="circle" iconSize={10} wrapperStyle={{ fontSize: 12 }} />
                             </PieChart>
                         </ResponsiveContainer>
                     </ChartCard>
@@ -276,12 +276,12 @@ export default function ETFArticle(): JSX.Element {
                             <AreaChart data={compoundData}>
                                 <defs>
                                     <linearGradient id="portfolioGrad" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="5%"  stopColor="#1d4ed8" stopOpacity={0.25} />
-                                        <stop offset="95%" stopColor="#1d4ed8" stopOpacity={0.02} />
+                                        <stop offset="5%"  stopColor="#004f46" stopOpacity={0.25} />
+                                        <stop offset="95%" stopColor="#004f46" stopOpacity={0.02} />
                                     </linearGradient>
                                     <linearGradient id="investedGrad" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="5%"  stopColor="#ef4444" stopOpacity={0.2} />
-                                        <stop offset="95%" stopColor="#ef4444" stopOpacity={0.02} />
+                                        <stop offset="5%"  stopColor="#a62c37" stopOpacity={0.2} />
+                                        <stop offset="95%" stopColor="#a62c37" stopOpacity={0.02} />
                                     </linearGradient>
                                 </defs>
                                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -289,8 +289,8 @@ export default function ETFArticle(): JSX.Element {
                                 <YAxis tickFormatter={formatUSD} tick={{ fontSize: 11 }} />
                                 <Tooltip formatter={(v) => formatUSD(Number(v))} />
                                 <Legend iconType="circle" iconSize={10} wrapperStyle={{ fontSize: 12 }} />
-                                <Area type="monotone" dataKey="invested"  name="Total Invested"  stroke="#ef4444" fill="url(#investedGrad)"  strokeWidth={2} />
-                                <Area type="monotone" dataKey="portfolio" name="Portfolio Value" stroke="#1d4ed8" fill="url(#portfolioGrad)" strokeWidth={2.5} />
+                                <Area type="monotone" dataKey="invested"  name="Total Invested"  stroke="#a62c37" fill="url(#investedGrad)"  strokeWidth={2} />
+                                <Area type="monotone" dataKey="portfolio" name="Portfolio Value" stroke="#004f46" fill="url(#portfolioGrad)" strokeWidth={2.5} />
                             </AreaChart>
                         </ResponsiveContainer>
                     </ChartCard>
@@ -310,8 +310,8 @@ export default function ETFArticle(): JSX.Element {
                                 <YAxis yAxisId="right" orientation="right" tickFormatter={v => `${v} u`} tick={{ fontSize: 11 }} />
                                 <Tooltip />
                                 <Legend iconType="circle" iconSize={10} wrapperStyle={{ fontSize: 12 }} />
-                                <Bar yAxisId="left"  dataKey="price" name="ETF Price ($)" fill="#1d4ed8" radius={[4,4,0,0]} />
-                                <Bar yAxisId="right" dataKey="units" name="Units Bought"  fill="#ef4444" radius={[4,4,0,0]} />
+                                <Bar yAxisId="left"  dataKey="price" name="ETF Price ($)" fill="#004f46" radius={[4,4,0,0]} />
+                                <Bar yAxisId="right" dataKey="units" name="Units Bought"  fill="#a62c37" radius={[4,4,0,0]} />
                             </BarChart>
                         </ResponsiveContainer>
                     </ChartCard>
@@ -341,7 +341,7 @@ export default function ETFArticle(): JSX.Element {
                     <Ul items={[
                         <span><strong>John C. Bogle</strong> - The Little Book of Common Sense Investing</span>,
                         <span><strong>JL Collins</strong> - The Simple Path to Wealth</span>,
-                        <span><strong>Bogleheads</strong> - <a href="https://bogleheads.org" target="_blank" rel="noopener noreferrer" style={{ color: '#00f' }}>bogleheads.org</a></span>,
+                        <span><strong>Bogleheads</strong> - <a href="https://bogleheads.org" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--link)' }}>bogleheads.org</a></span>,
                     ]} />
                 </Section>
 
@@ -351,12 +351,12 @@ export default function ETFArticle(): JSX.Element {
                     <p style={{ fontWeight: 'bold' }}>The objective isn't to get rich overnight. It's to build wealth patiently over decades.</p>
                 </div>
 
-                <p style={{ fontSize: 12, color: '#888', borderTop: '1px solid #ccc', paddingTop: 12, fontStyle: 'italic' }}>
+                <p style={{ fontSize: 12, color: '#55665f', borderTop: '1px solid #ccc', paddingTop: 12, fontStyle: 'italic' }}>
                     Disclaimer: This article represents personal learning and educational observations, not financial advice or a recommendation to buy or sell any security. ETF structures, fees, tax treatment and regulations can change. Always research individual funds and consider your own tax residency and financial circumstances before investing.
                 </p>
 
                 <div style={{ marginTop: 16 }}>
-                    <Link to="/learnings" style={{ color: '#00f' }}>← Back to Learnings</Link>
+                    <Link to="/learnings" style={{ color: 'var(--link)' }}>← Back to Writings</Link>
                 </div>
             </div>
         </>

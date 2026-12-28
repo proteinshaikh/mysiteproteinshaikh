@@ -1,22 +1,21 @@
 import React, { JSX } from 'react';
 import { Helmet } from 'react-helmet';
+import PageHeader from '../components/PageHeader';
+import experience from '../data/experience';
 
 export default function CVPage(): JSX.Element {
     return (
         <>
             <Helmet><title>CV · Zeeshan Shaikh</title></Helmet>
+            <PageHeader title="Curriculum Vitae">Zeeshan Shaikh · Senior Software Developer</PageHeader>
             <div className="page">
-                <h1>Curriculum Vitae</h1>
                 <p>
-                    Zeeshan Shaikh · Senior Software Developer<br />
                     📍 Dubai, UAE ·{' '}
                     <a href="tel:+971557436491">+971 55 743 6491</a> ·{' '}
                     <a href="mailto:ershaikhzeeshan@gmail.com">ershaikhzeeshan@gmail.com</a> ·{' '}
                     <a href="https://github.com/proteinshaikh" target="_blank" rel="noopener noreferrer">GitHub</a> ·{' '}
                     <a href="https://linkedin.com/in/proteinshaikh" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 </p>
-
-                <hr />
 
                 <h2>Profile</h2>
                 <p>
@@ -40,7 +39,7 @@ export default function CVPage(): JSX.Element {
                                 ['Observability',    'Dynatrace, Grafana, Azure Application Insights'],
                             ].map(([label, items]) => (
                                 <tr key={label}>
-                                    <td style={{ whiteSpace: 'nowrap', color: '#555' }}>{label}</td>
+                                    <th scope="row">{label}</th>
                                     <td>{items}</td>
                                 </tr>
                             ))}
@@ -49,46 +48,11 @@ export default function CVPage(): JSX.Element {
                 </div>
 
                 <h2>Experience</h2>
-                {[
-                    {
-                        role: 'Senior Software Developer', company: 'Mashreq Bank, Dubai', period: '2023 - Present',
-                        points: [
-                            'Designed and maintained Java/Spring Boot microservices for money-transfer applications.',
-                            'Implemented secure REST APIs for microservices and external system communication.',
-                            'Integrated third-party payment gateways and financial APIs.',
-                        ],
-                    },
-                    {
-                        role: 'Software Developer', company: 'Innovations Group UAE', period: '2023 (5 months)',
-                        points: [
-                            'Microservices for a high-traffic banking and travel-card application.',
-                            'Login, onboarding, card management, fund transfers and loyalty programs.',
-                        ],
-                    },
-                    {
-                        role: 'Software Developer', company: 'Deloitte', period: '2020 - 2023',
-                        points: [
-                            'Custom logging and monitoring using Azure Application Insights.',
-                            'Reusable API wrappers and microservice maintenance.',
-                        ],
-                    },
-                    {
-                        role: 'Senior System Engineer', company: 'IBM', period: '2020 (7 months)',
-                        points: ['Microservices architecture design and component definition.'],
-                    },
-                    {
-                        role: 'Software Developer', company: 'LTIMindtree', period: '2016 - 2020',
-                        points: [
-                            "Developed 'My Task' feature for task tracking.",
-                            'Core modules in Java 8+, Spring Boot, microservices.',
-                        ],
-                    },
-                ].map(({ role, company, period, points }) => (
-                    <div key={company} style={{ marginBottom: 16 }}>
-                        <strong>{role}</strong> - {company} <span style={{ color: '#888', fontSize: 13 }}>({period})</span>
-                        <ul style={{ margin: '4px 0 0 20px' }}>
-                            {points.map(p => <li key={p} style={{ fontSize: 14 }}>{p}</li>)}
-                        </ul>
+                {experience.map(({ role, company, period, points }) => (
+                    <div key={company} className="job">
+                        <h3>{role}</h3>
+                        <p className="muted">{company} · {period}</p>
+                        <ul>{points.map(p => <li key={p}>{p}</li>)}</ul>
                     </div>
                 ))}
 

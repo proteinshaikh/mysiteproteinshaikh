@@ -1,24 +1,17 @@
 import React, { JSX } from 'react';
-import { Link } from 'react-router-dom';
-
-const NAV_LINKS = [
-    { to: '/',             label: 'Home'         },
-    { to: '/about',        label: 'About'        },
-    { to: '/cv',           label: 'CV'           },
-    { to: '/cover-letter', label: 'Cover Letter' },
-    { to: '/learnings',    label: 'Writings'     },
-    { to: '/books',        label: 'Books'        },
-    { to: '/contact',      label: 'Contact'      },
-];
+import { Link, NavLink } from 'react-router-dom';
+import { SECTIONS } from '../data/sections';
 
 function Navbar(): JSX.Element {
     return (
-        <nav className="site-nav">
-            <div className="site-nav-inner">
-                <Link to="/" style={{ fontWeight: 'bold', textDecoration: 'none', color: '#000' }}>proteinshaikh.com</Link>
-                {NAV_LINKS.map(({ to, label }) => (
-                    <Link key={to} to={to}>{label}</Link>
-                ))}
+        <nav className="site-nav" aria-label="Main">
+            <div className="wrap">
+                <Link to="/" className="site-name">proteinshaikh.com</Link>
+                <div className="site-links">
+                    {SECTIONS.map(({ to, label }) => (
+                        <NavLink key={to} to={to}>{label}</NavLink>
+                    ))}
+                </div>
             </div>
         </nav>
     );
