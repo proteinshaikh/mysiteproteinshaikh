@@ -94,7 +94,7 @@ export default function SpringBootArticle(): JSX.Element {
                 </p>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24, borderBottom: '1px solid #ccc', paddingBottom: 16 }}>
-                    <img src={`${process.env.PUBLIC_URL}/fit.jpeg`} alt="Zeeshan Shaikh" className="bw"
+                    <img src={`${process.env.PUBLIC_URL}/avatar.jpg`} alt="Zeeshan Shaikh"
                         style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover' }} />
                     <div>
                         <p style={{ margin: 0, fontWeight: 'bold', fontSize: 14 }}>Zeeshan Shaikh</p>

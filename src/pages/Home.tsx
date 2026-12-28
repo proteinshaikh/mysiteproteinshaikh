@@ -35,7 +35,7 @@ export default function Home(): JSX.Element {
                     </nav>
                     <div className="shelf-end">
                         <figure className="frame">
-                            <img src={`${process.env.PUBLIC_URL}/portrait.jpg`} alt="Zeeshan Shaikh" width="675" height="900" />
+                            <img src={`${process.env.PUBLIC_URL}/avatar.jpg`} alt="Zeeshan Shaikh" width="800" height="800" />
                             <figcaption>curious</figcaption>
                         </figure>
                         <div className="stack">

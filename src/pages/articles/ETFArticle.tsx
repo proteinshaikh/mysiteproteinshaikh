@@ -139,7 +139,7 @@ export default function ETFArticle(): JSX.Element {
                 {/* Author */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24, borderBottom: '1px solid #ccc', paddingBottom: 16 }}>
                     <img
-                        src={`${process.env.PUBLIC_URL}/portrait.jpg`}
+                        src={`${process.env.PUBLIC_URL}/avatar.jpg`}
                         alt="Zeeshan Shaikh"
                         style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover' }}
                     />

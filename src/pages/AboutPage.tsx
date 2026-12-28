@@ -9,7 +9,7 @@ export default function AboutPage(): JSX.Element {
             <Helmet><title>About · Zeeshan Shaikh</title></Helmet>
             <PageHeader title="About Me" />
             <div className="page about">
-                <img src={`${process.env.PUBLIC_URL}/portrait.jpg`} alt="Zeeshan Shaikh" width="675" height="900" />
+                <img src={`${process.env.PUBLIC_URL}/avatar.jpg`} alt="Zeeshan Shaikh" width="800" height="800" />
                 <div>
                     <p className="lead">Software engineer based in Dubai. Originally from Mumbai, India.</p>
                     <p className="lead">I build backend systems, invest quietly, and read a lot.</p>
